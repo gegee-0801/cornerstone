@@ -5,10 +5,8 @@
   --text: #2B2B2B;
 }
 
-body {
-  background: var(--cream);
-  color: var(--text);
-}
+body { background: var(--cream); color: var(--text); }
+a { color: var(--green); }
 
 /* Дээд огооны мөр */
 .topbar {
@@ -21,31 +19,20 @@ body {
 }
 
 /* Navbar */
-.navbar-cornerstone {
-  background: var(--green);
-}
-.navbar-cornerstone .nav-link {
-  color: var(--cream);
-}
+.navbar-cornerstone { background: var(--green); }
+.navbar-cornerstone .nav-link { color: var(--cream); }
 .navbar-cornerstone .nav-link:hover,
-.navbar-cornerstone .nav-link.active {
-  color: var(--gold);
-}
+.navbar-cornerstone .nav-link.active { color: var(--gold); }
 .navbar-cornerstone .dropdown-menu {
   background: var(--green);
   border: 1px solid var(--gold);
 }
-.navbar-cornerstone .dropdown-item {
-  color: var(--cream);
-}
+.navbar-cornerstone .dropdown-item { color: var(--cream); }
 .navbar-cornerstone .dropdown-item:hover {
   background: var(--gold);
   color: var(--green);
 }
-.brand-logo {
-  height: 50px;
-  mix-blend-mode: screen;
-}
+.brand-logo { height: 50px; mix-blend-mode: screen; }
 
 /* Баннер */
 .hero {
@@ -66,22 +53,10 @@ body {
   letter-spacing: 6px;
   text-transform: uppercase;
 }
-.hero-small {
-  color: var(--gold);
-  letter-spacing: 4px;
-  margin-bottom: 0.5rem;
-}
-.hero-text {
-  font-size: 1.2rem;
-  margin-bottom: 1.5rem;
-}
-#slogan {
-  transition: opacity 0.6s ease;
-  min-height: 1.8em;
-}
-#slogan.fade-out {
-  opacity: 0;
-}
+.hero-small { color: var(--gold); letter-spacing: 4px; margin-bottom: 0.5rem; }
+.hero-text { font-size: 1.2rem; margin-bottom: 1.5rem; }
+#slogan { transition: opacity 0.6s ease; min-height: 1.8em; }
+#slogan.fade-out { opacity: 0; }
 
 /* Дэд хуудасны гарчиг */
 .page-header {
@@ -90,36 +65,17 @@ body {
   text-align: center;
   padding: 3rem 1rem;
 }
-.page-header h1 {
-  font-weight: 300;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-}
-.page-header p {
-  color: var(--gold);
-  margin: 0;
-}
+.page-header h1 { font-weight: 300; letter-spacing: 4px; text-transform: uppercase; }
+.page-header p { color: var(--gold); margin: 0; }
 
 /* Товч */
-.btn-gold {
-  background: var(--gold);
-  color: var(--green);
-  border: 1px solid var(--gold);
-}
-.btn-gold:hover {
-  background: transparent;
-  color: var(--gold);
-}
+.btn-gold { background: var(--gold); color: var(--green); border: 1px solid var(--gold); }
+.btn-gold:hover { background: transparent; color: var(--gold); }
+main .btn-gold:hover { background: var(--green); color: var(--gold); border-color: var(--green); }
 
 /* Гарчиг */
-.section-title {
-  color: var(--green);
-  text-align: center;
-  margin-bottom: 2rem;
-}
-.section-title.text-start {
-  text-align: left;
-}
+.section-title { color: var(--green); text-align: center; margin-bottom: 2rem; }
+.section-title.text-start { text-align: left; }
 
 /* Карт */
 .product-card {
@@ -131,21 +87,17 @@ body {
   transform: translateY(-6px);
   box-shadow: 0 8px 20px rgba(31, 75, 60, 0.2);
 }
-.product-icon {
-  font-size: 3rem;
-  color: var(--green);
-}
-.price {
-  color: var(--green);
-  font-weight: 600;
-  font-size: 1.2rem;
+.product-icon { font-size: 3rem; color: var(--green); }
+.price { color: var(--green); font-weight: 600; font-size: 1.2rem; }
+.badge-green {
+  background: var(--green);
+  color: var(--gold);
+  font-weight: 400;
+  padding: 0.5em 0.9em;
 }
 
 /* Бидний тухай */
-.about-icon {
-  font-size: 10rem;
-  color: var(--gold);
-}
+.about-icon { font-size: 10rem; color: var(--gold); }
 .vip-box {
   background: var(--green);
   color: var(--cream);
@@ -153,20 +105,11 @@ body {
   padding: 2.5rem 1rem;
   border-radius: 8px;
 }
-.vip-box i {
-  font-size: 3rem;
-  color: var(--gold);
-}
-.vip-box h3 {
-  color: var(--gold);
-}
+.vip-box i { font-size: 3rem; color: var(--gold); }
+.vip-box h3 { color: var(--gold); }
 
 /* Цэсний жагсаалт */
-.menu-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
+.menu-list { list-style: none; padding: 0; margin: 0; }
 .menu-list li {
   display: flex;
   justify-content: space-between;
@@ -174,10 +117,26 @@ body {
   border-bottom: 1px dashed var(--gold);
   font-size: 1.1rem;
 }
-.menu-list li span:last-child {
-  color: var(--green);
-  font-weight: 600;
+.menu-list li span:last-child { color: var(--green); font-weight: 600; }
+
+/* Зургийн цомог */
+.gallery-tile {
+  background: var(--green);
+  color: var(--gold);
+  border-radius: 8px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: hidden;
 }
+.gallery-tile i { font-size: 3rem; }
+.gallery-tile img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Холбоо барих */
+.contact-link { color: var(--green); text-decoration: none; }
 
 /* Footer */
 .footer {
@@ -186,15 +145,6 @@ body {
   padding: 2rem 0;
   margin-top: 3rem;
 }
-.footer-brand {
-  color: var(--gold);
-  letter-spacing: 3px;
-  font-weight: 600;
-}
-.footer-link {
-  color: var(--gold);
-  text-decoration: none;
-}
-.footer-link:hover {
-  color: var(--cream);
-}
+.footer-brand { color: var(--gold); letter-spacing: 3px; font-weight: 600; }
+.footer-link { color: var(--gold); text-decoration: none; }
+.footer-link:hover { color: var(--cream); }

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catering үйлчилгээ | Cornerstone Coffee Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="images/logo.png">
+</head>
+<body>
+
+  <div class="topbar">
+    <span><i class="bi bi-geo-alt"></i> Эрдэнэт</span>
+    <span id="today"></span>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-cornerstone">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/logo.png" alt="Cornerstone Coffee Shop" class="brand-logo">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Нүүр</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">Бидний тухай</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Цэс</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="menu.html">Хоол, ундаа</a></li>
+              <li><a class="dropdown-item" href="coffee-types.html">Кофены төрөл</a></li>
+              <li><a class="dropdown-item" href="history.html">Кофены түүх</a></li>
+              <li><a class="dropdown-item" href="brewing.html">Кофе хийх арга</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">Catering</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="catering.html">Үйлчилгээ</a></li>
+              <li><a class="dropdown-item" href="packages.html">Багц, үнэ</a></li>
+              <li><a class="dropdown-item" href="booking.html">Захиалга</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="news.html">Мэдээ</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Медиа</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="gallery.html">Зураг</a></li>
+              <li><a class="dropdown-item" href="media.html">Видео, дуу</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Холбоо барих</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html"><i class="bi bi-person"></i> Нэвтрэх</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <h1>Catering үйлчилгээ</h1>
+    <p>Таны арга хэмжээнд кофе үйлчилнэ</p>
+  </section>
+
+  <main class="container py-5">
+    <div class="row align-items-center g-5">
+      <div class="col-md-7">
+        <h2 class="section-title text-start">Бид ирж үйлчилнэ</h2>
+        <p>Cornerstone зөвхөн шопдоо биш, таны арга хэмжээн дээр очиж кофе, ундаагаар үйлчилдэг. Манай баристууд тоног төхөөрөмжөө авчирч, газар дээр нь шинэхэн кофе бэлддэг.</p>
+        <a href="packages.html" class="btn btn-gold">Багц, үнэ үзэх</a>
+        <a href="booking.html" class="btn btn-outline-dark ms-2">Захиалах</a>
+      </div>
+      <div class="col-md-5 text-center"><i class="bi bi-truck about-icon"></i></div>
+    </div>
+
+    <h2 class="section-title mt-5">Ямар арга хэмжээнд?</h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="card product-card h-100 text-center">
+          <div class="card-body">
+            <i class="bi bi-briefcase product-icon"></i>
+            <h5 class="card-title">Хурал, уулзалт</h5>
+            <p class="card-text">Байгууллагын хурал, сургалтад.</p>
+            
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card product-card h-100 text-center">
+          <div class="card-body">
+            <i class="bi bi-heart product-icon"></i>
+            <h5 class="card-title">Ёслол, хурим</h5>
+            <p class="card-text">Хурим, ёслолын үеэр зочдод.</p>
+            
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card product-card h-100 text-center">
+          <div class="card-body">
+            <i class="bi bi-balloon product-icon"></i>
+            <h5 class="card-title">Төрсөн өдөр</h5>
+            <p class="card-text">Найз нөхөд, гэр бүлийн баярт.</p>
+            
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card product-card h-100 text-center">
+          <div class="card-body">
+            <i class="bi bi-people product-icon"></i>
+            <h5 class="card-title">Нээлт, үзэсгэлэн</h5>
+            <p class="card-text">Нээлт, үзэсгэлэнгийн үйлчилгээнд.</p>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container text-center">
+      <p class="footer-brand">CORNERSTONE COFFEE SHOP</p>
+      <p><i class="bi bi-geo-alt"></i> Эрдэнэт хот</p>
+      <p><a href="https://www.facebook.com/" class="footer-link" target="_blank"><i class="bi bi-facebook"></i> Facebook</a></p>
+      <small>© 2026 Cornerstone. Бүх эрх хуулиар хамгаалагдсан.</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

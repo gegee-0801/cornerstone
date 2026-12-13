@@ -27,8 +27,7 @@ if (sloganEl) {
   }, 3500);
 }
 
-
-// Бүртгүүлэх
+// 3. Бүртгүүлэх
 function registerUser() {
   const name = document.getElementById("regName").value.trim();
   const email = document.getElementById("regEmail").value.trim();
@@ -44,7 +43,7 @@ function registerUser() {
   setTimeout(function () { window.location.href = "login.html"; }, 1200);
 }
 
-// Нэвтрэх
+// 4. Нэвтрэх
 function loginUser() {
   const email = document.getElementById("loginEmail").value.trim();
   const pass = document.getElementById("loginPass").value;
@@ -56,4 +55,31 @@ function loginUser() {
   } else {
     msg.innerHTML = '<div class="alert alert-danger">Имэйл эсвэл нууц үг буруу байна.</div>';
   }
+}
+
+// 5. Захиалга
+function sendBooking() {
+  const name = document.getElementById("bkName").value.trim();
+  const phone = document.getElementById("bkPhone").value.trim();
+  const date = document.getElementById("bkDate").value;
+  const msg = document.getElementById("bookMsg");
+
+  if (!name || !phone || !date) {
+    msg.innerHTML = '<div class="alert alert-danger">Нэр, утас, огноогоо бөглөнө үү.</div>';
+    return;
+  }
+  msg.innerHTML = '<div class="alert alert-success">Баярлалаа, ' + name + '! Захиалгыг хүлээн авлаа. Бид тантай холбогдоно.</div>';
+}
+
+// 6. Санал хүсэлт
+function sendContact() {
+  const name = document.getElementById("ctName").value.trim();
+  const text = document.getElementById("ctText").value.trim();
+  const msg = document.getElementById("contactMsg");
+
+  if (!name || !text) {
+    msg.innerHTML = '<div class="alert alert-danger">Нэр болон мессежээ бичнэ үү.</div>';
+    return;
+  }
+  msg.innerHTML = '<div class="alert alert-success">Баярлалаа! Таны мессежийг хүлээн авлаа.</div>';
 }
