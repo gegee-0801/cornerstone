@@ -38,7 +38,7 @@ a { color: var(--green); }
 .hero {
   min-height: 70vh;
   background:
-    linear-gradient(rgba(31, 75, 60, 0.65), rgba(31, 75, 60, 0.65)),
+    linear-gradient(rgba(31, 75, 60, 0.72), rgba(31, 75, 60, 0.72)),
     url("../images/banner.jpg") center / cover no-repeat;
   background-color: var(--green);
   display: flex;
@@ -148,3 +148,22 @@ main .btn-gold:hover { background: var(--green); color: var(--gold); border-colo
 .footer-brand { color: var(--gold); letter-spacing: 3px; font-weight: 600; }
 .footer-link { color: var(--gold); text-decoration: none; }
 .footer-link:hover { color: var(--cream); }
+
+/* Зурагтай карт, слайдер, цомог */
+.product-img { height: 220px; object-fit: cover; }
+.about-photo { width: 100%; max-height: 420px; object-fit: cover; }
+.slide-row { padding: 0 4rem; }
+.slide-img { width: 100%; max-height: 400px; object-fit: cover; border-radius: 8px; }
+.slide-title { color: var(--green); }
+.carousel-control-prev-icon, .carousel-control-next-icon { filter: invert(1) grayscale(100); }
+.carousel-indicators { position: static; margin: 1.5rem 0 0; }
+.carousel-indicators [data-bs-target] { background-color: var(--green); }
+.gallery-photo {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.3s;
+}
+.gallery-photo:hover { transform: scale(1.03); }
+@media (max-width: 767px) { .slide-row { padding: 0 2.5rem; } }
