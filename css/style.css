@@ -166,4 +166,5 @@ main .btn-gold:hover { background: var(--green); color: var(--gold); border-colo
   transition: transform 0.3s;
 }
 .gallery-photo:hover { transform: scale(1.03); }
+.map-frame { border-radius: 8px; overflow: hidden; border: 1px solid var(--gold); }
 @media (max-width: 767px) { .slide-row { padding: 0 2.5rem; } }

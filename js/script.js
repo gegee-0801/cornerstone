@@ -12,7 +12,7 @@ if (todayEl) {
 const sloganEl = document.getElementById("slogan");
 if (sloganEl) {
   const slogans = [
-    "Өөрсдөө шарсан кофе, тайван орчин.",
+    "Өөрсдөө хуурсан кофе, тайван орчин.",
     "Өглөө бүр шинэ амтаар эхэл.",
     "Таны арга хэмжээнд кофег бид авчирна."
   ];
