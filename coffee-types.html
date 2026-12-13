@@ -3,79 +3,80 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Кофены төрөл | Cornerstone Coffee Shop</title>
+  <title data-mn="Кофены төрөл | Cornerstone Coffee Shop" data-en="Coffee types | Cornerstone Coffee Shop">Кофены төрөл | Cornerstone Coffee Shop</title>
+  <script>try{if(localStorage.getItem("cs_lang")==="en")document.documentElement.classList.add("lang-en");}catch(e){}</script>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
   <link rel="icon" type="image/png" href="images/logo.png">
 </head>
 <body>
 
   <div class="topbar">
-    <span><i class="bi bi-geo-alt"></i> Эрдэнэт</span>
+    <span><i class="bi bi-geo-alt"></i> <span class="mn">Эрдэнэт</span><span class="en">Erdenet</span></span>
     <span id="today"></span>
   </div>
 
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-cornerstone">
+  <nav class="navbar navbar-expand-xl navbar-dark navbar-cornerstone">
     <div class="container">
       <a class="navbar-brand" href="index.html">
         <img src="images/logo.png" alt="Cornerstone Coffee Shop" class="brand-logo">
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-label="Menu">
         <span class="navbar-toggler-icon"></span>
       </button>
-
       <div class="collapse navbar-collapse" id="mainMenu">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html">Нүүр</a></li>
-          <li class="nav-item"><a class="nav-link" href="about.html">Бидний тухай</a></li>
+        <ul class="navbar-nav ms-auto align-items-xl-center">
+          <li class="nav-item"><a class="nav-link" href="index.html"><span class="mn">Нүүр</span><span class="en">Home</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html"><span class="mn">Бидний тухай</span><span class="en">About us</span></a></li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">Цэс</a>
+            <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown"><span class="mn">Цэс</span><span class="en">Menu</span></a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="menu.html">Хоол, ундаа</a></li>
-              <li><a class="dropdown-item" href="coffee-types.html">Кофены төрөл</a></li>
-              <li><a class="dropdown-item" href="history.html">Кофены түүх</a></li>
-              <li><a class="dropdown-item" href="brewing.html">Кофе хийх арга</a></li>
+              <li><a class="dropdown-item" href="menu.html#beans"><span class="mn">Кофены үр</span><span class="en">Coffee beans</span></a></li>
+              <li><a class="dropdown-item" href="menu.html#drinks"><span class="mn">Ундаа</span><span class="en">Drinks</span></a></li>
+              <li><a class="dropdown-item" href="menu.html#sweets"><span class="mn">Амттан</span><span class="en">Sweets</span></a></li>
+              <li><a class="dropdown-item" href="menu.html#food"><span class="mn">Хоол</span><span class="en">Food</span></a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="coffee-types.html"><span class="mn">Кофены төрөл</span><span class="en">Coffee types</span></a></li>
             </ul>
           </li>
+          <li class="nav-item"><a class="nav-link" href="catering.html"><span class="mn">Catering</span><span class="en">Catering</span></a></li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Catering</a>
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><span class="mn">Захиалга</span><span class="en">Order</span></a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="catering.html">Үйлчилгээ</a></li>
-              <li><a class="dropdown-item" href="packages.html">Багц, үнэ</a></li>
-              <li><a class="dropdown-item" href="booking.html">Захиалга</a></li>
+              <li><a class="dropdown-item" href="order.html#beans"><span class="mn">Кофены үр</span><span class="en">Coffee beans</span></a></li>
+              <li><a class="dropdown-item" href="order.html#catering"><span class="mn">Catering</span><span class="en">Catering</span></a></li>
+              <li><a class="dropdown-item" href="order.html#vip"><span class="mn">VIP өрөө</span><span class="en">VIP room</span></a></li>
+              <li><a class="dropdown-item" href="order.html#giftcard"><span class="mn">Бэлгийн карт</span><span class="en">Gift card</span></a></li>
+              <li><a class="dropdown-item" href="order.html#other"><span class="mn">Бусад</span><span class="en">Other</span></a></li>
             </ul>
           </li>
-          <li class="nav-item"><a class="nav-link" href="news.html">Мэдээ</a></li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Медиа</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="gallery.html">Зураг</a></li>
-              <li><a class="dropdown-item" href="media.html">Видео, дуу</a></li>
-            </ul>
-          </li>
-          <li class="nav-item"><a class="nav-link" href="contact.html">Холбоо барих</a></li>
-          <li class="nav-item" id="authItem"><a class="nav-link" href="login.html"><i class="bi bi-person"></i> Нэвтрэх</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html"><span class="mn">Зураг</span><span class="en">Gallery</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="playlist.html"><span class="mn">Playlist</span><span class="en">Playlist</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html"><span class="mn">Холбоо барих</span><span class="en">Contact</span></a></li>
+          <li class="nav-item" id="authItem"><a class="nav-link" href="login.html"><i class="bi bi-person"></i> <span class="mn">Нэвтрэх</span><span class="en">Log in</span></a></li>
+          <li class="nav-item"><button type="button" class="btn btn-sm btn-lang ms-xl-2" id="langBtn" onclick="toggleLang()">EN</button></li>
         </ul>
       </div>
     </div>
   </nav>
 
   <section class="page-header">
-    <h1>Кофены төрөл</h1>
-    <p>Эспрессо дээр суурилсан ундаанууд</p>
+    <h1><span class="mn">Кофены төрөл</span><span class="en">Coffee types</span></h1>
+    <p><span class="mn">Эспрессо дээр суурилсан ундаанууд</span><span class="en">Drinks based on espresso</span></p>
   </section>
 
   <main class="container py-5">
-    <h2 class="section-title">Бидний санал болгодог төрлүүд</h2>
+    <h2 class="section-title"><span class="mn">Бидний санал болгодог төрлүүд</span><span class="en">What we serve</span></h2>
     <div class="row g-4">
       <div class="col-md-6 col-lg-4">
         <div class="card product-card h-100 text-center">
           <div class="card-body">
             <i class="bi bi-cup product-icon"></i>
-            <h5 class="card-title">Эспрессо</h5>
-            <p class="card-text">Бүх кофены суурь. Өндөр даралтаар хэдхэн секундэд гарган авсан жижиг, хүчтэй, өтгөн кофе.</p>
-            <span class="badge badge-green">Кофе 100%</span>
+            <h5 class="card-title"><span class="mn">Эспрессо</span><span class="en">Espresso</span></h5>
+            <p class="card-text"><span class="mn">Бүх кофены суурь. Өндөр даралтаар хэдхэн секундэд гарган авсан жижиг, хүчтэй, өтгөн кофе.</span><span class="en">The base of all coffee. A small, strong, rich shot pulled under high pressure in seconds.</span></p>
+            <span class="badge badge-green"><span class="mn">Кофе 100%</span><span class="en">100% coffee</span></span>
           </div>
         </div>
       </div>
@@ -83,9 +84,9 @@
         <div class="card product-card h-100 text-center">
           <div class="card-body">
             <i class="bi bi-cup-hot product-icon"></i>
-            <h5 class="card-title">Американо</h5>
-            <p class="card-text">Эспрессог халуун усаар шингэлсэн, цэвэр амттай, уудаг зохицолтой кофе.</p>
-            <span class="badge badge-green">Эспрессо + ус</span>
+            <h5 class="card-title"><span class="mn">Американо</span><span class="en">Americano</span></h5>
+            <p class="card-text"><span class="mn">Эспрессог халуун усаар шингэлсэн, цэвэр амттай, уудаг зохицолтой кофе.</span><span class="en">Espresso diluted with hot water: clean taste and easy to drink.</span></p>
+            <span class="badge badge-green"><span class="mn">Эспрессо + ус</span><span class="en">Espresso + water</span></span>
           </div>
         </div>
       </div>
@@ -93,9 +94,9 @@
         <div class="card product-card h-100 text-center">
           <div class="card-body">
             <i class="bi bi-cup-hot product-icon"></i>
-            <h5 class="card-title">Капучино</h5>
-            <p class="card-text">Эспрессо, халуун сүү, зузаан сүүн хөөс гурав тэнцүү хэмжээтэй.</p>
-            <span class="badge badge-green">Эспрессо + сүү + хөөс</span>
+            <h5 class="card-title"><span class="mn">Капучино</span><span class="en">Cappuccino</span></h5>
+            <p class="card-text"><span class="mn">Эспрессо, халуун сүү, зузаан сүүн хөөс гурав тэнцүү хэмжээтэй.</span><span class="en">Espresso, hot milk and thick milk foam in equal parts.</span></p>
+            <span class="badge badge-green"><span class="mn">Эспрессо + сүү + хөөс</span><span class="en">Espresso + milk + foam</span></span>
           </div>
         </div>
       </div>
@@ -103,9 +104,9 @@
         <div class="card product-card h-100 text-center">
           <div class="card-body">
             <i class="bi bi-cup-hot product-icon"></i>
-            <h5 class="card-title">Латте</h5>
-            <p class="card-text">Сүү ихтэй, зөөлөн амттай, нимгэн хөөстэй. Кофены хүчтэй амтыг хүсэхгүй хүмүүст тохиромжтой.</p>
-            <span class="badge badge-green">Эспрессо + их сүү</span>
+            <h5 class="card-title"><span class="mn">Латте</span><span class="en">Latte</span></h5>
+            <p class="card-text"><span class="mn">Сүү ихтэй, зөөлөн амттай, нимгэн хөөстэй. Кофены хүчтэй амтыг хүсэхгүй хүмүүст тохиромжтой.</span><span class="en">Lots of milk, a soft taste and thin foam. Good if you like a milder coffee.</span></p>
+            <span class="badge badge-green"><span class="mn">Эспрессо + их сүү</span><span class="en">Espresso + lots of milk</span></span>
           </div>
         </div>
       </div>
@@ -113,9 +114,9 @@
         <div class="card product-card h-100 text-center">
           <div class="card-body">
             <i class="bi bi-cup-straw product-icon"></i>
-            <h5 class="card-title">Мокка</h5>
-            <p class="card-text">Латте дээр шоколад нэмсэн, амтлаг зөөлөн ундаа.</p>
-            <span class="badge badge-green">Эспрессо + шоколад + сүү</span>
+            <h5 class="card-title"><span class="mn">Мокка</span><span class="en">Mocha</span></h5>
+            <p class="card-text"><span class="mn">Латте дээр шоколад нэмсэн, амтлаг зөөлөн ундаа.</span><span class="en">A latte with added chocolate: sweet and smooth.</span></p>
+            <span class="badge badge-green"><span class="mn">Эспрессо + шоколад + сүү</span><span class="en">Espresso + chocolate + milk</span></span>
           </div>
         </div>
       </div>
@@ -123,9 +124,9 @@
         <div class="card product-card h-100 text-center">
           <div class="card-body">
             <i class="bi bi-snow product-icon"></i>
-            <h5 class="card-title">Ice Americano</h5>
-            <p class="card-text">Мөстэй, хүйтэн, сэргээшгүй. Зуны халуунд хамгийн их уудаг төрөл.</p>
-            <span class="badge badge-green">Эспрессо + хүйтэн ус + мөс</span>
+            <h5 class="card-title"><span class="mn">Ice Americano</span><span class="en">Ice Americano</span></h5>
+            <p class="card-text"><span class="mn">Мөстэй, хүйтэн, сэргээшгүй. Зуны халуунд хамгийн их уудаг төрөл.</span><span class="en">Iced, cold and refreshing. The most popular choice in summer.</span></p>
+            <span class="badge badge-green"><span class="mn">Эспрессо + хүйтэн ус + мөс</span><span class="en">Espresso + cold water + ice</span></span>
           </div>
         </div>
       </div>
@@ -135,7 +136,7 @@
   <footer class="footer">
     <div class="container text-center">
       <p class="footer-brand">CORNERSTONE COFFEE SHOP</p>
-      <p><a href="https://www.google.com/maps/place/Cornerstone+Coffee+Shop+Erdenet/@49.0270925,104.0349232,17z/data=!3m1!4b1!4m6!3m5!1s0x5d9f512d84df02a1:0xdc4da93b0ad55f0b!8m2!3d49.0270925!4d104.0374981!16s%2Fg%2F11n5cxj_m3" class="footer-link" target="_blank"><i class="bi bi-geo-alt"></i> Эрдэнэт хот</a></p>
+      <p><a href="https://www.google.com/maps/place/Cornerstone+Coffee+Shop+Erdenet/@49.0270925,104.0349232,17z/data=!3m1!4b1!4m6!3m5!1s0x5d9f512d84df02a1:0xdc4da93b0ad55f0b!8m2!3d49.0270925!4d104.0374981!16s%2Fg%2F11n5cxj_m3" class="footer-link" target="_blank"><i class="bi bi-geo-alt"></i> <span class="mn">Эрдэнэт хот</span><span class="en">Erdenet</span></a></p>
       <p><i class="bi bi-telephone"></i> <a href="tel:99845551" class="footer-link">9984 5551</a> &nbsp;·&nbsp; <i class="bi bi-envelope"></i> <a href="mailto:cornerstone.coffeeshop.et@gmail.com" class="footer-link">cornerstone.coffeeshop.et@gmail.com</a></p>
       <p>
         <a href="https://www.facebook.com/cornerstone.coffeeshop.mongolia.erdenet" class="footer-link" target="_blank"><i class="bi bi-facebook"></i> Facebook</a>

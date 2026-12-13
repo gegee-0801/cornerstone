@@ -3,129 +3,211 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catering үйлчилгээ | Cornerstone Coffee Shop</title>
+  <title data-mn="Catering | Cornerstone Coffee Shop" data-en="Catering | Cornerstone Coffee Shop">Catering | Cornerstone Coffee Shop</title>
+  <script>try{if(localStorage.getItem("cs_lang")==="en")document.documentElement.classList.add("lang-en");}catch(e){}</script>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
   <link rel="icon" type="image/png" href="images/logo.png">
 </head>
 <body>
 
   <div class="topbar">
-    <span><i class="bi bi-geo-alt"></i> Эрдэнэт</span>
+    <span><i class="bi bi-geo-alt"></i> <span class="mn">Эрдэнэт</span><span class="en">Erdenet</span></span>
     <span id="today"></span>
   </div>
 
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-cornerstone">
+  <nav class="navbar navbar-expand-xl navbar-dark navbar-cornerstone">
     <div class="container">
       <a class="navbar-brand" href="index.html">
         <img src="images/logo.png" alt="Cornerstone Coffee Shop" class="brand-logo">
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-label="Menu">
         <span class="navbar-toggler-icon"></span>
       </button>
-
       <div class="collapse navbar-collapse" id="mainMenu">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html">Нүүр</a></li>
-          <li class="nav-item"><a class="nav-link" href="about.html">Бидний тухай</a></li>
+        <ul class="navbar-nav ms-auto align-items-xl-center">
+          <li class="nav-item"><a class="nav-link" href="index.html"><span class="mn">Нүүр</span><span class="en">Home</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html"><span class="mn">Бидний тухай</span><span class="en">About us</span></a></li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Цэс</a>
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><span class="mn">Цэс</span><span class="en">Menu</span></a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="menu.html">Хоол, ундаа</a></li>
-              <li><a class="dropdown-item" href="coffee-types.html">Кофены төрөл</a></li>
-              <li><a class="dropdown-item" href="history.html">Кофены түүх</a></li>
-              <li><a class="dropdown-item" href="brewing.html">Кофе хийх арга</a></li>
+              <li><a class="dropdown-item" href="menu.html#beans"><span class="mn">Кофены үр</span><span class="en">Coffee beans</span></a></li>
+              <li><a class="dropdown-item" href="menu.html#drinks"><span class="mn">Ундаа</span><span class="en">Drinks</span></a></li>
+              <li><a class="dropdown-item" href="menu.html#sweets"><span class="mn">Амттан</span><span class="en">Sweets</span></a></li>
+              <li><a class="dropdown-item" href="menu.html#food"><span class="mn">Хоол</span><span class="en">Food</span></a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="coffee-types.html"><span class="mn">Кофены төрөл</span><span class="en">Coffee types</span></a></li>
             </ul>
           </li>
+          <li class="nav-item"><a class="nav-link active" href="catering.html"><span class="mn">Catering</span><span class="en">Catering</span></a></li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">Catering</a>
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><span class="mn">Захиалга</span><span class="en">Order</span></a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="catering.html">Үйлчилгээ</a></li>
-              <li><a class="dropdown-item" href="packages.html">Багц, үнэ</a></li>
-              <li><a class="dropdown-item" href="booking.html">Захиалга</a></li>
+              <li><a class="dropdown-item" href="order.html#beans"><span class="mn">Кофены үр</span><span class="en">Coffee beans</span></a></li>
+              <li><a class="dropdown-item" href="order.html#catering"><span class="mn">Catering</span><span class="en">Catering</span></a></li>
+              <li><a class="dropdown-item" href="order.html#vip"><span class="mn">VIP өрөө</span><span class="en">VIP room</span></a></li>
+              <li><a class="dropdown-item" href="order.html#giftcard"><span class="mn">Бэлгийн карт</span><span class="en">Gift card</span></a></li>
+              <li><a class="dropdown-item" href="order.html#other"><span class="mn">Бусад</span><span class="en">Other</span></a></li>
             </ul>
           </li>
-          <li class="nav-item"><a class="nav-link" href="news.html">Мэдээ</a></li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Медиа</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="gallery.html">Зураг</a></li>
-              <li><a class="dropdown-item" href="media.html">Видео, дуу</a></li>
-            </ul>
-          </li>
-          <li class="nav-item"><a class="nav-link" href="contact.html">Холбоо барих</a></li>
-          <li class="nav-item" id="authItem"><a class="nav-link" href="login.html"><i class="bi bi-person"></i> Нэвтрэх</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html"><span class="mn">Зураг</span><span class="en">Gallery</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="playlist.html"><span class="mn">Playlist</span><span class="en">Playlist</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html"><span class="mn">Холбоо барих</span><span class="en">Contact</span></a></li>
+          <li class="nav-item" id="authItem"><a class="nav-link" href="login.html"><i class="bi bi-person"></i> <span class="mn">Нэвтрэх</span><span class="en">Log in</span></a></li>
+          <li class="nav-item"><button type="button" class="btn btn-sm btn-lang ms-xl-2" id="langBtn" onclick="toggleLang()">EN</button></li>
         </ul>
       </div>
     </div>
   </nav>
 
   <section class="page-header">
-    <h1>Catering үйлчилгээ</h1>
-    <p>Таны арга хэмжээнд кофе үйлчилнэ</p>
+    <h1><span class="mn">Catering</span><span class="en">Catering</span></h1>
+    <p><span class="mn">Арга хэмжээнд зориулсан set menu ба амттан</span><span class="en">Set menus and pastries for your event</span></p>
   </section>
 
   <main class="container py-5">
-    <div class="row align-items-center g-5">
-      <div class="col-md-7">
-        <h2 class="section-title text-start">Бид ирж үйлчилнэ</h2>
-        <p>Cornerstone зөвхөн шопдоо биш, таны арга хэмжээн дээр очиж кофе, ундаагаар үйлчилдэг. Манай баристууд тоног төхөөрөмжөө авчирч, газар дээр нь шинэхэн кофе бэлддэг.</p>
-        <a href="packages.html" class="btn btn-gold">Багц, үнэ үзэх</a>
-        <a href="booking.html" class="btn btn-outline-dark ms-2">Захиалах</a>
+    <h2 class="section-title">CATERING SET MENU</h2>
+    <div class="row g-4 mb-5">
+      <div class="col-md-6 col-lg-4">
+        <div class="card product-card h-100 text-center">
+          <img src="images/set1.jpg" class="card-img-top product-img" alt="SET 1" loading="lazy">
+          <div class="card-body">
+            <h5 class="card-title"><span class="set-badge">SET 1</span></h5>
+            <ul class="list-unstyled set-items">
+              <li><span class="mn">Сэндвич</span><span class="en">Sandwich</span></li>
+              <li><span class="mn">Шоколад кейк</span><span class="en">Chocolate cake</span></li>
+            </ul>
+            <p class="price">25,000₮</p>
+            <a href="order.html#catering" class="btn btn-gold btn-sm"><span class="mn">Захиалах</span><span class="en">Order</span></a>
+          </div>
+        </div>
       </div>
-      <div class="col-md-5 text-center"><i class="bi bi-truck about-icon"></i></div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card product-card h-100 text-center">
+          <img src="images/set2.jpg" class="card-img-top product-img" alt="SET 2" loading="lazy">
+          <div class="card-body">
+            <h5 class="card-title"><span class="set-badge">SET 2</span></h5>
+            <ul class="list-unstyled set-items">
+              <li><span class="mn">Сэндвич</span><span class="en">Sandwich</span></li>
+              <li><span class="mn">Тарт</span><span class="en">Tart</span></li>
+            </ul>
+            <p class="price">25,000₮</p>
+            <a href="order.html#catering" class="btn btn-gold btn-sm"><span class="mn">Захиалах</span><span class="en">Order</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card product-card h-100 text-center">
+          <img src="images/set3.jpg" class="card-img-top product-img" alt="SET 3" loading="lazy">
+          <div class="card-body">
+            <h5 class="card-title"><span class="set-badge">SET 3</span></h5>
+            <ul class="list-unstyled set-items">
+              <li><span class="mn">Тарт</span><span class="en">Tart</span></li>
+              <li><span class="mn">Жимсний хольц</span><span class="en">Fruit mix</span></li>
+              <li><span class="mn">Ундаа</span><span class="en">Soft drink</span></li>
+            </ul>
+            <p class="price">15,000₮</p>
+            <a href="order.html#catering" class="btn btn-gold btn-sm"><span class="mn">Захиалах</span><span class="en">Order</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card product-card h-100 text-center">
+          <img src="images/set4.jpg" class="card-img-top product-img" alt="SET 4" loading="lazy">
+          <div class="card-body">
+            <h5 class="card-title"><span class="set-badge">SET 4</span></h5>
+            <ul class="list-unstyled set-items">
+              <li><span class="mn">Вафли сэндвич</span><span class="en">Waffle sandwich</span></li>
+              <li><span class="mn">Шейк</span><span class="en">Shake</span></li>
+              <li><span class="mn">Тарт</span><span class="en">Tart</span></li>
+              <li><span class="mn">Жимсний хольц</span><span class="en">Fruit mix</span></li>
+            </ul>
+            <p class="price">35,000₮</p>
+            <a href="order.html#catering" class="btn btn-gold btn-sm"><span class="mn">Захиалах</span><span class="en">Order</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card product-card h-100 text-center">
+          <img src="images/set5.jpg" class="card-img-top product-img" alt="SET 5" loading="lazy">
+          <div class="card-body">
+            <h5 class="card-title"><span class="set-badge">SET 5</span></h5>
+            <ul class="list-unstyled set-items">
+              <li><span class="mn">Сэндвич</span><span class="en">Sandwich</span></li>
+              <li><span class="mn">Bomb Cookie</span><span class="en">Bomb Cookie</span></li>
+              <li><span class="mn">Жимсний хольц</span><span class="en">Fruit mix</span></li>
+            </ul>
+            <p class="price">15,000₮</p>
+            <a href="order.html#catering" class="btn btn-gold btn-sm"><span class="mn">Захиалах</span><span class="en">Order</span></a>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <h2 class="section-title mt-5">Ямар арга хэмжээнд?</h2>
-    <div class="row g-4">
-      <div class="col-md-6 col-lg-3">
+    <h2 class="section-title">CATERING PASTRIES</h2>
+    <p class="text-center lead">5,000₮ <small class="text-muted"><span class="mn">(тус бүр)</span><span class="en">(each)</span></small></p>
+    <div class="row g-4 justify-content-center mb-5">
+      <div class="col-md-4 col-6">
         <div class="card product-card h-100 text-center">
+          <img src="images/cheese-strawberry.jpg" class="card-img-top product-img" alt="Strawberry mini cheesecake" loading="lazy">
           <div class="card-body">
-            <i class="bi bi-briefcase product-icon"></i>
-            <h5 class="card-title">Хурал, уулзалт</h5>
-            <p class="card-text">Байгууллагын хурал, сургалтад.</p>
-            
+            <h6 class="card-title"><span class="mn">Гүзээлзгэнэтэй mini cheesecake</span><span class="en">Strawberry mini cheesecake</span></h6>
+            <p class="price">5,000₮ <small class="text-muted"><span class="mn">(тус бүр)</span><span class="en">(each)</span></small></p>
           </div>
         </div>
       </div>
-      <div class="col-md-6 col-lg-3">
+      <div class="col-md-4 col-6">
         <div class="card product-card h-100 text-center">
+          <img src="images/cheese-mango.jpg" class="card-img-top product-img" alt="Mango mini cheesecake" loading="lazy">
           <div class="card-body">
-            <i class="bi bi-heart product-icon"></i>
-            <h5 class="card-title">Ёслол, хурим</h5>
-            <p class="card-text">Хурим, ёслолын үеэр зочдод.</p>
-            
+            <h6 class="card-title"><span class="mn">Манготой mini cheesecake</span><span class="en">Mango mini cheesecake</span></h6>
+            <p class="price">5,000₮ <small class="text-muted"><span class="mn">(тус бүр)</span><span class="en">(each)</span></small></p>
           </div>
         </div>
       </div>
-      <div class="col-md-6 col-lg-3">
+      <div class="col-md-4 col-6">
         <div class="card product-card h-100 text-center">
+          <img src="images/cheese-blueberry.jpg" class="card-img-top product-img" alt="Blueberry mini cheesecake" loading="lazy">
           <div class="card-body">
-            <i class="bi bi-balloon product-icon"></i>
-            <h5 class="card-title">Төрсөн өдөр</h5>
-            <p class="card-text">Найз нөхөд, гэр бүлийн баярт.</p>
-            
+            <h6 class="card-title"><span class="mn">Блүүберритэй mini cheesecake</span><span class="en">Blueberry mini cheesecake</span></h6>
+            <p class="price">5,000₮ <small class="text-muted"><span class="mn">(тус бүр)</span><span class="en">(each)</span></small></p>
           </div>
         </div>
       </div>
-      <div class="col-md-6 col-lg-3">
+      <div class="col-md-4 col-6">
         <div class="card product-card h-100 text-center">
+          <img src="images/bombcookie.jpg" class="card-img-top product-img" alt="Bomb Cookie" loading="lazy">
           <div class="card-body">
-            <i class="bi bi-people product-icon"></i>
-            <h5 class="card-title">Нээлт, үзэсгэлэн</h5>
-            <p class="card-text">Нээлт, үзэсгэлэнгийн үйлчилгээнд.</p>
-            
+            <h6 class="card-title"><span class="mn">Bomb Cookie</span><span class="en">Bomb Cookie</span></h6>
+            <p class="price">5,000₮ <small class="text-muted"><span class="mn">(тус бүр)</span><span class="en">(each)</span></small></p>
           </div>
         </div>
       </div>
+      <div class="col-md-4 col-6">
+        <div class="card product-card h-100 text-center">
+          <img src="images/madcookie.jpg" class="card-img-top product-img" alt="Mad Cookie" loading="lazy">
+          <div class="card-body">
+            <h6 class="card-title"><span class="mn">Mad Cookie</span><span class="en">Mad Cookie</span></h6>
+            <p class="price">5,000₮ <small class="text-muted"><span class="mn">(тус бүр)</span><span class="en">(each)</span></small></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vip-box">
+      <i class="bi bi-truck"></i>
+      <h3><span class="mn">Catering захиалах</span><span class="en">Order catering</span></h3>
+      <p><span class="mn">Set эсвэл амттанаа сонгоод захиалгаа өгнө үү.</span><span class="en">Choose a set or pastries and place your order.</span></p>
+      <a href="order.html#catering" class="btn btn-gold"><span class="mn">Захиалах</span><span class="en">Order now</span></a>
     </div>
   </main>
 
   <footer class="footer">
     <div class="container text-center">
       <p class="footer-brand">CORNERSTONE COFFEE SHOP</p>
-      <p><a href="https://www.google.com/maps/place/Cornerstone+Coffee+Shop+Erdenet/@49.0270925,104.0349232,17z/data=!3m1!4b1!4m6!3m5!1s0x5d9f512d84df02a1:0xdc4da93b0ad55f0b!8m2!3d49.0270925!4d104.0374981!16s%2Fg%2F11n5cxj_m3" class="footer-link" target="_blank"><i class="bi bi-geo-alt"></i> Эрдэнэт хот</a></p>
+      <p><a href="https://www.google.com/maps/place/Cornerstone+Coffee+Shop+Erdenet/@49.0270925,104.0349232,17z/data=!3m1!4b1!4m6!3m5!1s0x5d9f512d84df02a1:0xdc4da93b0ad55f0b!8m2!3d49.0270925!4d104.0374981!16s%2Fg%2F11n5cxj_m3" class="footer-link" target="_blank"><i class="bi bi-geo-alt"></i> <span class="mn">Эрдэнэт хот</span><span class="en">Erdenet</span></a></p>
       <p><i class="bi bi-telephone"></i> <a href="tel:99845551" class="footer-link">9984 5551</a> &nbsp;·&nbsp; <i class="bi bi-envelope"></i> <a href="mailto:cornerstone.coffeeshop.et@gmail.com" class="footer-link">cornerstone.coffeeshop.et@gmail.com</a></p>
       <p>
         <a href="https://www.facebook.com/cornerstone.coffeeshop.mongolia.erdenet" class="footer-link" target="_blank"><i class="bi bi-facebook"></i> Facebook</a>

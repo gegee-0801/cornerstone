@@ -3,75 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Холбоо барих | Cornerstone Coffee Shop</title>
+  <title data-mn="Холбоо барих | Cornerstone Coffee Shop" data-en="Contact | Cornerstone Coffee Shop">Холбоо барих | Cornerstone Coffee Shop</title>
+  <script>try{if(localStorage.getItem("cs_lang")==="en")document.documentElement.classList.add("lang-en");}catch(e){}</script>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
   <link rel="icon" type="image/png" href="images/logo.png">
 </head>
 <body>
 
   <div class="topbar">
-    <span><i class="bi bi-geo-alt"></i> Эрдэнэт</span>
+    <span><i class="bi bi-geo-alt"></i> <span class="mn">Эрдэнэт</span><span class="en">Erdenet</span></span>
     <span id="today"></span>
   </div>
 
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-cornerstone">
+  <nav class="navbar navbar-expand-xl navbar-dark navbar-cornerstone">
     <div class="container">
       <a class="navbar-brand" href="index.html">
         <img src="images/logo.png" alt="Cornerstone Coffee Shop" class="brand-logo">
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-label="Menu">
         <span class="navbar-toggler-icon"></span>
       </button>
-
       <div class="collapse navbar-collapse" id="mainMenu">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html">Нүүр</a></li>
-          <li class="nav-item"><a class="nav-link" href="about.html">Бидний тухай</a></li>
+        <ul class="navbar-nav ms-auto align-items-xl-center">
+          <li class="nav-item"><a class="nav-link" href="index.html"><span class="mn">Нүүр</span><span class="en">Home</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html"><span class="mn">Бидний тухай</span><span class="en">About us</span></a></li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Цэс</a>
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><span class="mn">Цэс</span><span class="en">Menu</span></a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="menu.html">Хоол, ундаа</a></li>
-              <li><a class="dropdown-item" href="coffee-types.html">Кофены төрөл</a></li>
-              <li><a class="dropdown-item" href="history.html">Кофены түүх</a></li>
-              <li><a class="dropdown-item" href="brewing.html">Кофе хийх арга</a></li>
+              <li><a class="dropdown-item" href="menu.html#beans"><span class="mn">Кофены үр</span><span class="en">Coffee beans</span></a></li>
+              <li><a class="dropdown-item" href="menu.html#drinks"><span class="mn">Ундаа</span><span class="en">Drinks</span></a></li>
+              <li><a class="dropdown-item" href="menu.html#sweets"><span class="mn">Амттан</span><span class="en">Sweets</span></a></li>
+              <li><a class="dropdown-item" href="menu.html#food"><span class="mn">Хоол</span><span class="en">Food</span></a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="coffee-types.html"><span class="mn">Кофены төрөл</span><span class="en">Coffee types</span></a></li>
             </ul>
           </li>
+          <li class="nav-item"><a class="nav-link" href="catering.html"><span class="mn">Catering</span><span class="en">Catering</span></a></li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Catering</a>
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><span class="mn">Захиалга</span><span class="en">Order</span></a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="catering.html">Үйлчилгээ</a></li>
-              <li><a class="dropdown-item" href="packages.html">Багц, үнэ</a></li>
-              <li><a class="dropdown-item" href="booking.html">Захиалга</a></li>
+              <li><a class="dropdown-item" href="order.html#beans"><span class="mn">Кофены үр</span><span class="en">Coffee beans</span></a></li>
+              <li><a class="dropdown-item" href="order.html#catering"><span class="mn">Catering</span><span class="en">Catering</span></a></li>
+              <li><a class="dropdown-item" href="order.html#vip"><span class="mn">VIP өрөө</span><span class="en">VIP room</span></a></li>
+              <li><a class="dropdown-item" href="order.html#giftcard"><span class="mn">Бэлгийн карт</span><span class="en">Gift card</span></a></li>
+              <li><a class="dropdown-item" href="order.html#other"><span class="mn">Бусад</span><span class="en">Other</span></a></li>
             </ul>
           </li>
-          <li class="nav-item"><a class="nav-link" href="news.html">Мэдээ</a></li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Медиа</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="gallery.html">Зураг</a></li>
-              <li><a class="dropdown-item" href="media.html">Видео, дуу</a></li>
-            </ul>
-          </li>
-          <li class="nav-item"><a class="nav-link active" href="contact.html">Холбоо барих</a></li>
-          <li class="nav-item" id="authItem"><a class="nav-link" href="login.html"><i class="bi bi-person"></i> Нэвтрэх</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html"><span class="mn">Зураг</span><span class="en">Gallery</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="playlist.html"><span class="mn">Playlist</span><span class="en">Playlist</span></a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html"><span class="mn">Холбоо барих</span><span class="en">Contact</span></a></li>
+          <li class="nav-item" id="authItem"><a class="nav-link" href="login.html"><i class="bi bi-person"></i> <span class="mn">Нэвтрэх</span><span class="en">Log in</span></a></li>
+          <li class="nav-item"><button type="button" class="btn btn-sm btn-lang ms-xl-2" id="langBtn" onclick="toggleLang()">EN</button></li>
         </ul>
       </div>
     </div>
   </nav>
 
   <section class="page-header">
-    <h1>Холбоо барих</h1>
-    <p>Бидэнтэй уулзаарай</p>
+    <h1><span class="mn">Холбоо барих</span><span class="en">Contact</span></h1>
+    <p><span class="mn">Бидэнтэй уулзаарай</span><span class="en">Come and see us</span></p>
   </section>
 
   <main class="container py-5">
     <div class="row g-4">
       <div class="col-md-5">
-        <h4 class="section-title text-start">Хаяг</h4>
-        <p><i class="bi bi-geo-alt"></i> <a href="https://www.google.com/maps/place/Cornerstone+Coffee+Shop+Erdenet/@49.0270925,104.0349232,17z/data=!3m1!4b1!4m6!3m5!1s0x5d9f512d84df02a1:0xdc4da93b0ad55f0b!8m2!3d49.0270925!4d104.0374981!16s%2Fg%2F11n5cxj_m3" target="_blank" class="contact-link">Эрдэнэт хот, Google Map дээр харах</a></p>
-        <p><i class="bi bi-clock"></i> Өдөр бүр 09:00 – 21:00</p>
+        <h4 class="section-title text-start"><span class="mn">Хаяг</span><span class="en">Contact details</span></h4>
+        <p><i class="bi bi-geo-alt"></i> <a href="https://www.google.com/maps/place/Cornerstone+Coffee+Shop+Erdenet/@49.0270925,104.0349232,17z/data=!3m1!4b1!4m6!3m5!1s0x5d9f512d84df02a1:0xdc4da93b0ad55f0b!8m2!3d49.0270925!4d104.0374981!16s%2Fg%2F11n5cxj_m3" target="_blank" class="contact-link"><span class="mn">Эрдэнэт хот, Google Map дээр харах</span><span class="en">Erdenet, view on Google Maps</span></a></p>
         <p><i class="bi bi-telephone"></i> <a href="tel:99845551" class="contact-link">9984 5551</a></p>
         <p><i class="bi bi-envelope"></i> <a href="mailto:cornerstone.coffeeshop.et@gmail.com" class="contact-link">cornerstone.coffeeshop.et@gmail.com</a></p>
         <p><a href="https://www.facebook.com/cornerstone.coffeeshop.mongolia.erdenet" target="_blank" class="contact-link"><i class="bi bi-facebook"></i> Facebook</a></p>
@@ -80,27 +80,27 @@
       <div class="col-md-7">
         <div class="card product-card">
           <div class="card-body p-4">
-            <h4 class="mb-3">Санал хүсэлт илгээх</h4>
+            <h4 class="mb-3"><span class="mn">Санал хүсэлт илгээх</span><span class="en">Send us a message</span></h4>
             <div id="contactMsg"></div>
-            <div class="mb-3"><input type="text" class="form-control" id="ctName" placeholder="Нэр"></div>
-            <div class="mb-3"><input type="email" class="form-control" id="ctEmail" placeholder="Имэйл"></div>
-            <div class="mb-3"><textarea class="form-control" id="ctText" rows="4" placeholder="Мессеж"></textarea></div>
-            <button class="btn btn-gold" onclick="sendContact()">Илгээх</button>
+            <div class="mb-3"><input type="text" class="form-control" id="ctName" placeholder="Нэр" data-ph-mn="Нэр" data-ph-en="Name"></div>
+            <div class="mb-3"><input type="email" class="form-control" id="ctEmail" placeholder="Имэйл" data-ph-mn="Имэйл" data-ph-en="Email"></div>
+            <div class="mb-3"><textarea class="form-control" id="ctText" rows="4" placeholder="Мессеж" data-ph-mn="Мессеж" data-ph-en="Message"></textarea></div>
+            <button class="btn btn-gold" onclick="sendContact()"><span class="mn">Илгээх</span><span class="en">Send</span></button>
           </div>
         </div>
       </div>
     </div>
 
-    <h4 class="section-title mt-5">Байршил</h4>
+    <h4 class="section-title mt-5"><span class="mn">Байршил</span><span class="en">Location</span></h4>
     <div class="ratio ratio-21x9 map-frame">
-      <iframe src="https://maps.google.com/maps?q=49.0270925,104.0374981&z=17&output=embed" style="border:0;" allowfullscreen loading="lazy" title="Cornerstone Coffee Shop Erdenet газрын зураг"></iframe>
+      <iframe src="https://maps.google.com/maps?q=49.0270925,104.0374981&z=17&output=embed" style="border:0;" allowfullscreen loading="lazy" title="Cornerstone Coffee Shop Erdenet"></iframe>
     </div>
   </main>
 
   <footer class="footer">
     <div class="container text-center">
       <p class="footer-brand">CORNERSTONE COFFEE SHOP</p>
-      <p><a href="https://www.google.com/maps/place/Cornerstone+Coffee+Shop+Erdenet/@49.0270925,104.0349232,17z/data=!3m1!4b1!4m6!3m5!1s0x5d9f512d84df02a1:0xdc4da93b0ad55f0b!8m2!3d49.0270925!4d104.0374981!16s%2Fg%2F11n5cxj_m3" class="footer-link" target="_blank"><i class="bi bi-geo-alt"></i> Эрдэнэт хот</a></p>
+      <p><a href="https://www.google.com/maps/place/Cornerstone+Coffee+Shop+Erdenet/@49.0270925,104.0349232,17z/data=!3m1!4b1!4m6!3m5!1s0x5d9f512d84df02a1:0xdc4da93b0ad55f0b!8m2!3d49.0270925!4d104.0374981!16s%2Fg%2F11n5cxj_m3" class="footer-link" target="_blank"><i class="bi bi-geo-alt"></i> <span class="mn">Эрдэнэт хот</span><span class="en">Erdenet</span></a></p>
       <p><i class="bi bi-telephone"></i> <a href="tel:99845551" class="footer-link">9984 5551</a> &nbsp;·&nbsp; <i class="bi bi-envelope"></i> <a href="mailto:cornerstone.coffeeshop.et@gmail.com" class="footer-link">cornerstone.coffeeshop.et@gmail.com</a></p>
       <p>
         <a href="https://www.facebook.com/cornerstone.coffeeshop.mongolia.erdenet" class="footer-link" target="_blank"><i class="bi bi-facebook"></i> Facebook</a>

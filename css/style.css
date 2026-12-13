@@ -1,26 +1,44 @@
+/* ===== Хэл солих ===== */
+.en { display: none; }
+html.lang-en .mn { display: none; }
+html.lang-en .en { display: inline; }
+
+/* ===== Үндсэн ===== */
 :root {
   --green: #1F4B3C;
   --gold: #D2AC67;
   --cream: #FAF7F2;
   --text: #2B2B2B;
+  --bs-body-font-family: "Bahnschrift", "Roboto Condensed", "Arial Narrow", sans-serif;
 }
-
-body { background: var(--cream); color: var(--text); }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: var(--bs-body-font-family);
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
 a { color: var(--green); }
+img { max-width: 100%; }
 
 /* Дээд огооны мөр */
 .topbar {
   background: #163a2e;
   color: var(--gold);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   padding: 6px 5%;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 0 1rem;
 }
 
 /* Navbar */
 .navbar-cornerstone { background: var(--green); }
-.navbar-cornerstone .nav-link { color: var(--cream); }
+.navbar-cornerstone .nav-link { color: var(--cream); font-size: 1.05rem; }
 .navbar-cornerstone .nav-link:hover,
 .navbar-cornerstone .nav-link.active { color: var(--gold); }
 .navbar-cornerstone .dropdown-menu {
@@ -28,11 +46,16 @@ a { color: var(--green); }
   border: 1px solid var(--gold);
 }
 .navbar-cornerstone .dropdown-item { color: var(--cream); }
-.navbar-cornerstone .dropdown-item:hover {
-  background: var(--gold);
-  color: var(--green);
-}
+.navbar-cornerstone .dropdown-item:hover { background: var(--gold); color: var(--green); }
+.navbar-cornerstone .dropdown-divider { border-color: rgba(210, 172, 103, 0.4); }
 .brand-logo { height: 50px; mix-blend-mode: screen; }
+.btn-lang {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  min-width: 44px;
+  font-weight: 700;
+}
+.btn-lang:hover { background: var(--gold); color: var(--green); }
 
 /* Баннер */
 .hero {
@@ -46,6 +69,7 @@ a { color: var(--green); }
   justify-content: center;
   text-align: center;
   color: var(--cream);
+  padding: 2rem 1rem;
 }
 .hero h1 {
   font-size: 4rem;
@@ -54,7 +78,7 @@ a { color: var(--green); }
   text-transform: uppercase;
 }
 .hero-small { color: var(--gold); letter-spacing: 4px; margin-bottom: 0.5rem; }
-.hero-text { font-size: 1.2rem; margin-bottom: 1.5rem; }
+.hero-text { font-size: 1.3rem; margin-bottom: 1.5rem; }
 #slogan { transition: opacity 0.6s ease; min-height: 1.8em; }
 #slogan.fade-out { opacity: 0; }
 
@@ -71,10 +95,10 @@ a { color: var(--green); }
 /* Товч */
 .btn-gold { background: var(--gold); color: var(--green); border: 1px solid var(--gold); }
 .btn-gold:hover { background: transparent; color: var(--gold); }
-main .btn-gold:hover { background: var(--green); color: var(--gold); border-color: var(--green); }
+main .btn-gold:hover, .modal .btn-gold:hover { background: var(--green); color: var(--gold); border-color: var(--green); }
 
 /* Гарчиг */
-.section-title { color: var(--green); text-align: center; margin-bottom: 2rem; }
+.section-title { color: var(--green); text-align: center; margin-bottom: 2rem; letter-spacing: 1px; }
 .section-title.text-start { text-align: left; }
 
 /* Карт */
@@ -82,22 +106,29 @@ main .btn-gold:hover { background: var(--green); color: var(--gold); border-colo
   border: 1px solid var(--gold);
   background: #fff;
   transition: transform 0.3s, box-shadow 0.3s;
+  overflow: hidden;
 }
-.product-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 8px 20px rgba(31, 75, 60, 0.2);
-}
+.product-card:hover { transform: translateY(-6px); box-shadow: 0 8px 20px rgba(31, 75, 60, 0.2); }
 .product-icon { font-size: 3rem; color: var(--green); }
-.price { color: var(--green); font-weight: 600; font-size: 1.2rem; }
-.badge-green {
-  background: var(--green);
-  color: var(--gold);
-  font-weight: 400;
-  padding: 0.5em 0.9em;
-}
+.product-img { height: 220px; object-fit: cover; }
+.price { color: var(--green); font-weight: 700; font-size: 1.25rem; }
+.badge-green { background: var(--green); color: var(--gold); font-weight: 400; padding: 0.5em 0.9em; }
 
-/* Бидний тухай */
-.about-icon { font-size: 10rem; color: var(--gold); }
+/* Нийтлэг хэсгүүд */
+.about-photo { width: 100%; max-height: 420px; object-fit: cover; }
+.fact {
+  background: #fff;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 0.8rem;
+  text-align: center;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.fact i { font-size: 1.6rem; color: var(--green); }
+.fact small { color: #6b6b6b; }
 .vip-box {
   background: var(--green);
   color: var(--cream);
@@ -107,6 +138,16 @@ main .btn-gold:hover { background: var(--green); color: var(--gold); border-colo
 }
 .vip-box i { font-size: 3rem; color: var(--gold); }
 .vip-box h3 { color: var(--gold); }
+.set-badge {
+  display: inline-block;
+  background: #f28c28;
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.15em 1em;
+  letter-spacing: 1px;
+}
+.set-items { margin-bottom: 0.5rem; }
+.menu-pills .btn { margin: 0.2rem; }
 
 /* Цэсний жагсаалт */
 .menu-list { list-style: none; padding: 0; margin: 0; }
@@ -115,49 +156,20 @@ main .btn-gold:hover { background: var(--green); color: var(--gold); border-colo
   justify-content: space-between;
   padding: 0.8rem 0;
   border-bottom: 1px dashed var(--gold);
-  font-size: 1.1rem;
+  font-size: 1.15rem;
 }
-.menu-list li span:last-child { color: var(--green); font-weight: 600; }
+.menu-list li span:last-child { color: var(--green); font-weight: 700; }
 
-/* Зургийн цомог */
-.gallery-tile {
-  background: var(--green);
-  color: var(--gold);
-  border-radius: 8px;
-  min-height: 200px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  overflow: hidden;
-}
-.gallery-tile i { font-size: 3rem; }
-.gallery-tile img { width: 100%; height: 100%; object-fit: cover; }
-
-/* Холбоо барих */
-.contact-link { color: var(--green); text-decoration: none; }
-
-/* Footer */
-.footer {
-  background: var(--green);
-  color: var(--cream);
-  padding: 2rem 0;
-  margin-top: 3rem;
-}
-.footer-brand { color: var(--gold); letter-spacing: 3px; font-weight: 600; }
-.footer-link { color: var(--gold); text-decoration: none; }
-.footer-link:hover { color: var(--cream); }
-
-/* Зурагтай карт, слайдер, цомог */
-.product-img { height: 220px; object-fit: cover; }
-.about-photo { width: 100%; max-height: 420px; object-fit: cover; }
+/* Слайдер */
 .slide-row { padding: 0 4rem; }
 .slide-img { width: 100%; max-height: 400px; object-fit: cover; border-radius: 8px; }
 .slide-title { color: var(--green); }
 .carousel-control-prev-icon, .carousel-control-next-icon { filter: invert(1) grayscale(100); }
 .carousel-indicators { position: static; margin: 1.5rem 0 0; }
 .carousel-indicators [data-bs-target] { background-color: var(--green); }
+.modal-title { color: var(--green); }
+
+/* Зургийн цомог */
 .gallery-photo {
   width: 100%;
   height: 260px;
@@ -166,11 +178,85 @@ main .btn-gold:hover { background: var(--green); color: var(--gold); border-colo
   transition: transform 0.3s;
 }
 .gallery-photo:hover { transform: scale(1.03); }
+
+/* Холбоо барих */
+.contact-link { color: var(--green); text-decoration: none; }
+.map-frame { border-radius: 8px; overflow: hidden; border: 1px solid var(--gold); }
+
+/* Захиалгын таб */
+.order-pills .nav-link {
+  color: var(--green);
+  border: 1px solid var(--gold);
+  margin: 0.2rem;
+  background: #fff;
+}
+.order-pills .nav-link.active { background: var(--green); color: var(--gold); border-color: var(--green); }
+
+/* Профайл */
 .avatar {
   width: 90px; height: 90px; margin: 0 auto;
   border-radius: 50%;
   background: var(--green); color: var(--gold);
   font-size: 2.5rem; display: flex; align-items: center; justify-content: center;
 }
-.map-frame { border-radius: 8px; overflow: hidden; border: 1px solid var(--gold); }
-@media (max-width: 767px) { .slide-row { padding: 0 2.5rem; } }
+.list-group-item.active { background: var(--green); border-color: var(--green); }
+.list-group-item.active .badge-green { background: var(--gold); color: var(--green); }
+
+/* Loyalty card */
+.loyalty-card {
+  background: var(--green); color: var(--cream);
+  border: 2px solid var(--gold); border-radius: 18px;
+  padding: 1.2rem; max-width: 460px;
+  box-shadow: 0 6px 18px rgba(31, 75, 60, 0.3);
+}
+.loyalty-top {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1rem; font-size: 0.9rem; color: var(--gold);
+}
+.loyalty-logo { height: 38px; mix-blend-mode: screen; }
+.stamp-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.stamp {
+  aspect-ratio: 1; border-radius: 50%; background: #e7e3da;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.stamp.filled { background: #14392d; border: 2px solid var(--gold); }
+.stamp.filled img { width: 80%; mix-blend-mode: screen; }
+.stamp.free {
+  background: var(--gold); color: var(--green); flex-direction: column;
+  font-weight: 700; font-size: 0.75rem; line-height: 1;
+}
+.stamp.free.earned { animation: pulse 1.5s infinite; }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(210, 172, 103, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(210, 172, 103, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(210, 172, 103, 0); }
+}
+.loyalty-note { margin: 1rem 0 0; font-size: 0.8rem; opacity: 0.9; }
+
+/* Footer */
+.footer { background: var(--green); color: var(--cream); padding: 2rem 0; margin-top: 3rem; }
+.footer p { margin-bottom: 0.5rem; }
+.footer-brand { color: var(--gold); letter-spacing: 3px; font-weight: 700; }
+.footer-link { color: var(--gold); text-decoration: none; overflow-wrap: anywhere; }
+.footer-link:hover { color: var(--cream); }
+
+/* ===== Утас, жижиг дэлгэц ===== */
+@media (max-width: 991px) {
+  .navbar-cornerstone .navbar-nav { padding: 0.5rem 0; }
+  .btn-lang { margin-top: 0.5rem; }
+}
+@media (max-width: 767px) {
+  body { font-size: 1.1rem; }
+  .topbar { font-size: 0.8rem; }
+  .hero { min-height: 60vh; }
+  .hero h1 { font-size: 2.6rem; letter-spacing: 3px; }
+  .hero-text { font-size: 1.15rem; }
+  .hero .btn { display: block; margin: 0.4rem auto !important; max-width: 260px; }
+  .page-header { padding: 2rem 1rem; }
+  .page-header h1 { font-size: 1.9rem; letter-spacing: 2px; }
+  .section-title { font-size: 1.6rem; margin-bottom: 1.2rem; }
+  .slide-row { padding: 0 1.8rem; }
+  .product-img { height: 170px; }
+  .gallery-photo { height: 170px; }
+  .menu-list li { font-size: 1.05rem; }
+}

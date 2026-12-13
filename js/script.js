@@ -2,6 +2,30 @@
 const STAFF_CODE = "CORNER2026";
 const CARD_SLOTS = 9;
 
+// ===== Хэл (MN / EN) =====
+function getLang() {
+  try { return localStorage.getItem("cs_lang") === "en" ? "en" : "mn"; } catch (e) { return "mn"; }
+}
+function t(mn, en) { return getLang() === "en" ? en : mn; }
+
+function applyLang() {
+  const en = getLang() === "en";
+  document.documentElement.classList.toggle("lang-en", en);
+  document.documentElement.lang = en ? "en" : "mn";
+  document.querySelectorAll("[data-mn]").forEach(function (el) {
+    el.textContent = en ? el.dataset.en : el.dataset.mn;
+  });
+  document.querySelectorAll("[data-ph-mn]").forEach(function (el) {
+    el.placeholder = en ? el.dataset.phEn : el.dataset.phMn;
+  });
+  const btn = document.getElementById("langBtn");
+  if (btn) btn.textContent = en ? "MN" : "EN";
+}
+function toggleLang() {
+  try { localStorage.setItem("cs_lang", getLang() === "en" ? "mn" : "en"); } catch (e) {}
+  window.location.reload();
+}
+
 // ===== Туслах функцууд =====
 function esc(s) {
   return String(s).replace(/[&<>"']/g, function (c) {
@@ -16,14 +40,13 @@ function getJSON(key, fallback) {
     return fallback;
   }
 }
-function setJSON(key, val) {
-  localStorage.setItem(key, JSON.stringify(val));
-}
+function setJSON(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 function fmtDate(iso) {
   const d = new Date(iso);
   if (isNaN(d)) return "";
   return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
 }
+function alertBox(type, html) { return '<div class="alert alert-' + type + '">' + html + "</div>"; }
 async function sha256(text) {
   if (window.crypto && crypto.subtle) {
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -35,7 +58,6 @@ async function sha256(text) {
 // ===== Хэрэглэгчид ба нэвтрэлт (хөтөчийн санах ойд) =====
 function getUsers() {
   const users = getJSON("cs_users", {});
-  // Өмнөх хувилбарын нэг хэрэглэгчийг шилжүүлэх
   const legacy = getJSON("user", null);
   if (legacy && legacy.email && !users[legacy.email.toLowerCase()]) {
     users[legacy.email.toLowerCase()] = {
@@ -53,7 +75,6 @@ function logout() {
   window.location.href = "index.html";
 }
 
-// Бүртгүүлэх
 async function registerUser() {
   const name = document.getElementById("regName").value.trim();
   const email = document.getElementById("regEmail").value.trim().toLowerCase();
@@ -61,11 +82,11 @@ async function registerUser() {
   const msg = document.getElementById("regMsg");
 
   if (!name || !email || !/^\S+@\S+\.\S+$/.test(email)) {
-    msg.innerHTML = '<div class="alert alert-danger">Нэр болон зөв имэйл хаягаа бичнэ үү.</div>';
+    msg.innerHTML = alertBox("danger", t("Нэр болон зөв имэйл хаягаа бичнэ үү.", "Please enter your name and a valid email."));
     return;
   }
   if (pass.length < 6) {
-    msg.innerHTML = '<div class="alert alert-danger">Нууц үг 6-аас дээш тэмдэгттэй байх ёстой.</div>';
+    msg.innerHTML = alertBox("danger", t("Нууц үг 6-аас дээш тэмдэгттэй байх ёстой.", "Password must be at least 6 characters."));
     return;
   }
   const staffEl = document.getElementById("regStaff");
@@ -73,24 +94,23 @@ async function registerUser() {
   let role = "customer";
   if (staffCode) {
     if (staffCode !== STAFF_CODE) {
-      msg.innerHTML = '<div class="alert alert-danger">Баристын код буруу байна.</div>';
+      msg.innerHTML = alertBox("danger", t("Баристын код буруу байна.", "The barista code is wrong."));
       return;
     }
     role = "barista";
   }
   const users = getUsers();
   if (users[email]) {
-    msg.innerHTML = '<div class="alert alert-warning">Энэ имэйл бүртгэлтэй байна. <a href="login.html">Нэвтрэх</a></div>';
+    msg.innerHTML = alertBox("warning", t("Энэ имэйл бүртгэлтэй байна.", "This email is already registered.") + ' <a href="login.html">' + t("Нэвтрэх", "Log in") + "</a>");
     return;
   }
   users[email] = { name: name, email: email, role: role, pass: await sha256(pass), joined: new Date().toISOString() };
   setJSON("cs_users", users);
   setSession(users[email]);
-  msg.innerHTML = '<div class="alert alert-success">Амжилттай бүртгэгдлээ! Профайл руу шилжиж байна...</div>';
+  msg.innerHTML = alertBox("success", t("Амжилттай бүртгэгдлээ! Профайл руу шилжиж байна...", "Registered! Taking you to your profile..."));
   setTimeout(function () { window.location.href = "profile.html"; }, 1000);
 }
 
-// Нэвтрэх
 async function loginUser() {
   const email = document.getElementById("loginEmail").value.trim().toLowerCase();
   const pass = document.getElementById("loginPass").value;
@@ -112,15 +132,14 @@ async function loginUser() {
     }
   }
   if (!ok) {
-    msg.innerHTML = '<div class="alert alert-danger">Имэйл эсвэл нууц үг буруу байна.</div>';
+    msg.innerHTML = alertBox("danger", t("Имэйл эсвэл нууц үг буруу байна.", "Wrong email or password."));
     return;
   }
   setSession(u);
-  msg.innerHTML = '<div class="alert alert-success">Тавтай морил, ' + esc(u.name) + '! Профайл руу шилжиж байна...</div>';
+  msg.innerHTML = alertBox("success", t("Тавтай морил, ", "Welcome, ") + esc(u.name) + t("! Профайл руу шилжиж байна...", "! Taking you to your profile..."));
   setTimeout(function () { window.location.href = "profile.html"; }, 1000);
 }
 
-// Навбар дахь "Нэвтрэх" -> нэвтэрсэн хэрэглэгчийн нэр + Гарах
 function updateAuthUI() {
   const item = document.getElementById("authItem");
   const s = getSession();
@@ -132,9 +151,9 @@ function updateAuthUI() {
     '<a class="nav-link dropdown-toggle' + (onProfile ? " active" : "") + '" href="#" data-bs-toggle="dropdown">' +
     '<i class="bi bi-person-circle"></i> ' + esc(s.name) + "</a>" +
     '<ul class="dropdown-menu dropdown-menu-end">' +
-    '<li><a class="dropdown-item" href="profile.html">Миний профайл</a></li>' +
-    (s.role === "barista" ? '<li><a class="dropdown-item" href="barista.html">Баристын самбар</a></li>' : "") +
-    '<li><a class="dropdown-item" href="#" id="logoutBtn">Гарах</a></li></ul>';
+    '<li><a class="dropdown-item" href="profile.html">' + t("Миний профайл", "My profile") + "</a></li>" +
+    (s.role === "barista" ? '<li><a class="dropdown-item" href="barista.html">' + t("Баристын самбар", "Barista panel") + "</a></li>" : "") +
+    '<li><a class="dropdown-item" href="#" id="logoutBtn">' + t("Гарах", "Log out") + "</a></li></ul>";
   document.getElementById("logoutBtn").addEventListener("click", function (e) {
     e.preventDefault();
     logout();
@@ -156,12 +175,14 @@ function renderProfile() {
   document.getElementById("pfEmail").textContent = u.email;
   document.getElementById("pfJoined").textContent = fmtDate(u.joined);
   document.getElementById("pfNameInput").value = u.name;
-  renderBookings();
+  renderOrders();
   const lb = document.getElementById("loyaltyBox");
   if (lb) lb.innerHTML = loyaltyHTML(u.email);
   const bb = document.getElementById("baristaBanner");
   if (bb && u.role === "barista") {
-    bb.innerHTML = '<div class="alert alert-success d-flex justify-content-between align-items-center">Та баристын эрхтэй байна. <a class="btn btn-gold btn-sm" href="barista.html">Баристын самбар</a></div>';
+    bb.innerHTML = '<div class="alert alert-success d-flex justify-content-between align-items-center">' +
+      t("Та баристын эрхтэй байна.", "You have barista access.") +
+      ' <a class="btn btn-gold btn-sm" href="barista.html">' + t("Баристын самбар", "Barista panel") + "</a></div>";
   }
 }
 
@@ -172,81 +193,123 @@ function saveProfileName() {
   const msg = document.getElementById("pfMsg");
   if (!s || !users[s.email]) return;
   if (!name) {
-    msg.innerHTML = '<div class="alert alert-danger">Нэрээ бичнэ үү.</div>';
+    msg.innerHTML = alertBox("danger", t("Нэрээ бичнэ үү.", "Please enter your name."));
     return;
   }
   users[s.email].name = name;
   setJSON("cs_users", users);
   setSession(users[s.email]);
-  msg.innerHTML = '<div class="alert alert-success">Нэр шинэчлэгдлээ.</div>';
+  msg.innerHTML = alertBox("success", t("Нэр шинэчлэгдлээ.", "Name updated."));
   setTimeout(function () { window.location.reload(); }, 700);
 }
 
-function getBookings() { return getJSON("cs_bookings", []); }
-
-function renderBookings() {
-  const box = document.getElementById("bookingList");
-  const s = getSession();
-  if (!box || !s) return;
-  const mine = getBookings().filter(function (b) { return b.email === s.email; });
-  if (mine.length === 0) {
-    box.innerHTML = '<p class="text-muted mb-0">Захиалга одоогоор байхгүй. <a href="booking.html">Захиалга өгөх</a></p>';
-    return;
-  }
-  box.innerHTML = '<ul class="list-group">' + mine.map(function (b) {
-    return '<li class="list-group-item d-flex justify-content-between align-items-start">' +
-      '<div><strong>' + esc(b.type) + '</strong> · ' + esc(b.date) +
-      '<br><small class="text-muted">' + esc(b.package) + (b.guests ? ", " + esc(b.guests) + " хүн" : "") + "</small></div>" +
-      '<button class="btn btn-sm btn-outline-danger" onclick="deleteBooking(' + b.id + ')">Устгах</button></li>';
-  }).join("") + "</ul>";
-}
-
-function deleteBooking(id) {
-  setJSON("cs_bookings", getBookings().filter(function (b) { return b.id !== id; }));
-  renderBookings();
-}
-
 // ===== Захиалга =====
-function sendBooking() {
-  const name = document.getElementById("bkName").value.trim();
-  const phone = document.getElementById("bkPhone").value.trim();
-  const date = document.getElementById("bkDate").value;
-  const msg = document.getElementById("bookMsg");
+const ORDER_TYPES = {
+  beans: ["Кофены үр", "Coffee beans"],
+  catering: ["Catering", "Catering"],
+  vip: ["VIP өрөө", "VIP room"],
+  giftcard: ["Бэлгийн карт", "Gift card"],
+  other: ["Бусад", "Other"]
+};
+let currentOrderType = "beans";
 
-  if (!name || !phone || !date) {
-    msg.innerHTML = '<div class="alert alert-danger">Нэр, утас, огноогоо бөглөнө үү.</div>';
-    return;
+function getOrders() { return getJSON("cs_orders", []); }
+
+function showOrderType(type) {
+  if (!ORDER_TYPES[type]) type = "beans";
+  currentOrderType = type;
+  document.querySelectorAll(".order-group").forEach(function (g) {
+    g.style.display = g.dataset.type === type ? "" : "none";
+  });
+  document.querySelectorAll(".order-pill").forEach(function (b) {
+    b.classList.toggle("active", b.dataset.type === type);
+  });
+  if (history.replaceState) history.replaceState(null, "", "#" + type);
+}
+
+function val(id) { const el = document.getElementById(id); return el ? el.value.trim() : ""; }
+function selText(id) {
+  const el = document.getElementById(id);
+  return el && el.selectedIndex > -1 ? el.options[el.selectedIndex].textContent : "";
+}
+
+function submitOrder() {
+  const msg = document.getElementById("orderMsg");
+  const name = val("ordName");
+  const phone = val("ordPhone");
+  const note = val("ordNote");
+  const type = currentOrderType;
+  let date = "";
+  let summary = "";
+  const needMsg = t("Нэр, утасны дугаараа бөглөнө үү.", "Please fill in your name and phone number.");
+
+  if (!name || !phone) { msg.innerHTML = alertBox("danger", needMsg); return; }
+
+  if (type === "beans") {
+    summary = selText("beanSize") + ", " + selText("beanGrind") + " × " + (val("beanQty") || 1);
+  } else if (type === "catering") {
+    date = val("catDate");
+    if (!date) { msg.innerHTML = alertBox("danger", t("Арга хэмжээний огноогоо сонгоно уу.", "Please choose the event date.")); return; }
+    summary = selText("catSet") + " × " + (val("catQty") || 1) +
+      (val("catGuests") ? ", " + val("catGuests") + t(" хүн", " guests") : "") +
+      (val("catPlace") ? ", " + val("catPlace") : "");
+  } else if (type === "vip") {
+    date = val("vipDate");
+    if (!date) { msg.innerHTML = alertBox("danger", t("Огноогоо сонгоно уу.", "Please choose a date.")); return; }
+    const g = parseInt(val("vipGuests"), 10);
+    if (g > 20) { msg.innerHTML = alertBox("danger", t("VIP өрөө 20 хүртэл хүний багтаамжтай.", "The VIP room holds up to 20 people.")); return; }
+    summary = (val("vipTime") ? val("vipTime") : "") + (g ? ", " + g + t(" хүн", " guests") : "");
+  } else if (type === "giftcard") {
+    summary = selText("giftAmount") + " × " + (val("giftQty") || 1);
+  } else {
+    if (!val("otherText")) { msg.innerHTML = alertBox("danger", t("Юу захиалахаа бичнэ үү.", "Please tell us what you would like.")); return; }
+    summary = val("otherText");
   }
+  if (note) summary += " — " + note;
+
   const s = getSession();
   let extra = "";
   if (s) {
-    const list = getBookings();
-    list.push({
-      id: Date.now(), email: s.email, name: name, phone: phone,
-      type: document.getElementById("bkType").value, date: date,
-      guests: document.getElementById("bkGuests").value,
-      package: document.getElementById("bkPackage").value,
-      note: document.getElementById("bkNote").value.trim()
-    });
-    setJSON("cs_bookings", list);
-    extra = ' Захиалгаа <a href="profile.html">профайл</a> дээрээс харна уу.';
+    const list = getOrders();
+    list.push({ id: Date.now(), email: s.email, type: type, date: date, summary: summary, name: name, phone: phone });
+    setJSON("cs_orders", list);
+    extra = ' <a href="profile.html">' + t("Профайл дээрээс харах", "See it in your profile") + "</a>";
   }
-  msg.innerHTML = '<div class="alert alert-success">Баярлалаа, ' + esc(name) + "! Захиалгыг хүлээн авлаа. Бид тантай холбогдоно." + extra + "</div>";
+  msg.innerHTML = alertBox("success", t("Баярлалаа, ", "Thank you, ") + esc(name) + t("! Захиалгыг хүлээн авлаа. Бид тантай холбогдоно.", "! We received your order and will contact you.") + extra);
 }
 
-// ===== Санал хүсэлт =====
-function sendContact() {
-  const name = document.getElementById("ctName").value.trim();
-  const text = document.getElementById("ctText").value.trim();
-  const msg = document.getElementById("contactMsg");
-
-  if (!name || !text) {
-    msg.innerHTML = '<div class="alert alert-danger">Нэр болон мессежээ бичнэ үү.</div>';
+function renderOrders() {
+  const box = document.getElementById("bookingList");
+  const s = getSession();
+  if (!box || !s) return;
+  const mine = getOrders().filter(function (o) { return o.email === s.email; });
+  if (mine.length === 0) {
+    box.innerHTML = '<p class="text-muted mb-0">' + t("Захиалга одоогоор байхгүй.", "No orders yet.") + ' <a href="order.html">' + t("Захиалга өгөх", "Place an order") + "</a></p>";
     return;
   }
-  msg.innerHTML = '<div class="alert alert-success">Баярлалаа! Таны мессежийг хүлээн авлаа.</div>';
+  box.innerHTML = '<ul class="list-group">' + mine.map(function (o) {
+    const lbl = ORDER_TYPES[o.type] ? t(ORDER_TYPES[o.type][0], ORDER_TYPES[o.type][1]) : o.type;
+    return '<li class="list-group-item d-flex justify-content-between align-items-start">' +
+      "<div><strong>" + esc(lbl) + "</strong>" + (o.date ? " · " + esc(o.date) : "") +
+      '<br><small class="text-muted">' + esc(o.summary) + "</small></div>" +
+      '<button class="btn btn-sm btn-outline-danger" onclick="deleteOrder(' + o.id + ')">' + t("Устгах", "Delete") + "</button></li>";
+  }).join("") + "</ul>";
+}
+function deleteOrder(id) {
+  setJSON("cs_orders", getOrders().filter(function (o) { return o.id !== id; }));
+  renderOrders();
 }
 
+function sendContact() {
+  const name = val("ctName");
+  const text = val("ctText");
+  const msg = document.getElementById("contactMsg");
+  if (!name || !text) {
+    msg.innerHTML = alertBox("danger", t("Нэр болон мессежээ бичнэ үү.", "Please enter your name and message."));
+    return;
+  }
+  msg.innerHTML = alertBox("success", t("Баярлалаа! Таны мессежийг хүлээн авлаа.", "Thank you! We received your message."));
+}
 
 // ===== Loyalty card =====
 function getCards() { return getJSON("cs_cards", {}); }
@@ -277,22 +340,22 @@ function loyaltyHTML(email) {
   let slots = "";
   for (let i = 0; i < CARD_SLOTS; i++) {
     slots += i < n
-      ? '<div class="stamp filled"><img src="images/logo.png" alt="тамга"></div>'
+      ? '<div class="stamp filled"><img src="images/logo.png" alt=""></div>'
       : '<div class="stamp"></div>';
   }
   slots += '<div class="stamp free' + (n >= CARD_SLOTS && !expired ? " earned" : "") + '"><i class="bi bi-star-fill"></i><span>FREE</span></div>';
 
   let status;
-  if (expired) status = '<span class="text-danger"><i class="bi bi-exclamation-circle"></i> Картын хугацаа дууссан. Баристад хэлж шинэ карт нээлгээрэй.</span>';
-  else if (n >= CARD_SLOTS) status = '<strong class="text-success"><i class="bi bi-gift"></i> Танд 1 үнэгүй ундаа байна! Баристад үзүүлнэ үү.</strong>';
-  else status = 'Үнэгүй ундаа хүртэл <strong>' + (CARD_SLOTS - n) + '</strong> ундаа үлдлээ.';
+  if (expired) status = '<span class="text-danger"><i class="bi bi-exclamation-circle"></i> ' + t("Картын хугацаа дууссан. Баристад хэлж шинэ карт нээлгээрэй.", "Your card has expired. Ask the barista for a new one.") + "</span>";
+  else if (n >= CARD_SLOTS) status = '<strong class="text-success"><i class="bi bi-gift"></i> ' + t("Танд 1 үнэгүй ундаа байна! Баристад үзүүлнэ үү.", "You have 1 free drink! Show this to the barista.") + "</strong>";
+  else status = t("Үнэгүй ундаа хүртэл ", "Drinks left until your free one: ") + "<strong>" + (CARD_SLOTS - n) + "</strong>" + t(" ундаа үлдлээ.", ".");
 
   return '<div class="loyalty-card">' +
-    '<div class="loyalty-top"><img src="images/logo.png" class="loyalty-logo" alt="Cornerstone"><span>Авсан огноо: ' + fmtDate(c.issued) + '</span></div>' +
-    '<div class="stamp-grid">' + slots + '</div>' +
-    '<p class="loyalty-note">Санамж: Энэхүү Loyalty card нь 1 жилийн хугацаанд хүчинтэй. Дуусах огноо: ' + fmtDate(cardExpiry(c)) + '</p>' +
-    '</div>' +
-    '<p class="mt-3 mb-0">' + status + (c.redeemed ? ' <small class="text-muted">(Авсан үнэгүй ундаа: ' + c.redeemed + ')</small>' : "") + '</p>';
+    '<div class="loyalty-top"><img src="images/logo.png" class="loyalty-logo" alt="Cornerstone"><span>' + t("Авсан огноо: ", "Issued: ") + fmtDate(c.issued) + "</span></div>" +
+    '<div class="stamp-grid">' + slots + "</div>" +
+    '<p class="loyalty-note">' + t("Санамж: Энэхүү Loyalty card нь 1 жилийн хугацаанд хүчинтэй. Дуусах огноо: ", "Note: this Loyalty card is valid for 1 year. Expires: ") + fmtDate(cardExpiry(c)) + "</p>" +
+    "</div>" +
+    '<p class="mt-3 mb-0">' + status + (c.redeemed ? ' <small class="text-muted">(' + t("Авсан үнэгүй ундаа: ", "Free drinks redeemed: ") + c.redeemed + ")</small>" : "") + "</p>";
 }
 
 // ===== Баристын самбар =====
@@ -320,7 +383,7 @@ function renderCustomerList() {
     return u.role !== "barista" && (u.name.toLowerCase().indexOf(q) > -1 || u.email.indexOf(q) > -1);
   });
   if (!list.length) {
-    box.innerHTML = '<p class="text-muted mb-0">Үйлчлүүлэгч олдсонгүй.</p>';
+    box.innerHTML = '<p class="text-muted mb-0">' + t("Үйлчлүүлэгч олдсонгүй.", "No customers found.") + "</p>";
     return;
   }
   box.innerHTML = '<div class="list-group">' + list.map(function (u) {
@@ -346,26 +409,26 @@ function renderSelected() {
   if (!u) return;
   const c = getCard(u.email);
   let btn;
-  if (cardExpired(c)) btn = '<button class="btn btn-gold" onclick="renewCard()">Шинэ карт нээх</button>';
-  else if (c.stamps.length >= CARD_SLOTS) btn = '<button class="btn btn-gold" onclick="redeemFree()"><i class="bi bi-gift"></i> Үнэгүй ундаа олгох</button>';
-  else btn = '<button class="btn btn-gold" onclick="addStamp()"><i class="bi bi-plus-circle"></i> Тамга дарах</button>';
+  if (cardExpired(c)) btn = '<button class="btn btn-gold" onclick="renewCard()">' + t("Шинэ карт нээх", "Open a new card") + "</button>";
+  else if (c.stamps.length >= CARD_SLOTS) btn = '<button class="btn btn-gold" onclick="redeemFree()"><i class="bi bi-gift"></i> ' + t("Үнэгүй ундаа олгох", "Give the free drink") + "</button>";
+  else btn = '<button class="btn btn-gold" onclick="addStamp()"><i class="bi bi-plus-circle"></i> ' + t("Тамга дарах", "Add a stamp") + "</button>";
   box.innerHTML = "<h5>" + esc(u.name) + '</h5><p class="text-muted">' + esc(u.email) + "</p>" +
     loyaltyHTML(u.email) + '<div class="mt-3">' + btn + "</div>";
 }
 
 function baristaMsg(type, text) {
-  document.getElementById("baristaMsg").innerHTML = '<div class="alert alert-' + type + '">' + text + "</div>";
+  document.getElementById("baristaMsg").innerHTML = alertBox(type, text);
 }
 
 function addStamp() {
   const b = currentBarista();
   if (!b || !selectedCustomer) return;
   const c = getCard(selectedCustomer);
-  if (cardExpired(c)) { baristaMsg("danger", "Картын хугацаа дууссан байна."); return; }
-  if (c.stamps.length >= CARD_SLOTS) { baristaMsg("warning", "Карт дүүрсэн. Үнэгүй ундаа олгоно уу."); return; }
+  if (cardExpired(c)) { baristaMsg("danger", t("Картын хугацаа дууссан байна.", "The card has expired.")); return; }
+  if (c.stamps.length >= CARD_SLOTS) { baristaMsg("warning", t("Карт дүүрсэн. Үнэгүй ундаа олгоно уу.", "The card is full. Give the free drink.")); return; }
   c.stamps.push({ date: new Date().toISOString(), by: b.name });
   saveCard(selectedCustomer, c);
-  baristaMsg("success", "Тамга дарагдлаа (" + c.stamps.length + "/" + CARD_SLOTS + ").");
+  baristaMsg("success", t("Тамга дарагдлаа (", "Stamp added (") + c.stamps.length + "/" + CARD_SLOTS + ").");
   renderCustomerList();
   renderSelected();
 }
@@ -376,7 +439,7 @@ function redeemFree() {
   const c = getCard(selectedCustomer);
   if (c.stamps.length < CARD_SLOTS || cardExpired(c)) return;
   saveCard(selectedCustomer, { issued: new Date().toISOString(), stamps: [], redeemed: (c.redeemed || 0) + 1 });
-  baristaMsg("success", "Үнэгүй ундаа олгогдлоо. Үйлчлүүлэгчид шинэ карт нээгдлээ.");
+  baristaMsg("success", t("Үнэгүй ундаа олгогдлоо. Үйлчлүүлэгчид шинэ карт нээгдлээ.", "Free drink given. A new card was opened for the customer."));
   renderCustomerList();
   renderSelected();
 }
@@ -386,12 +449,13 @@ function renewCard() {
   if (!b || !selectedCustomer) return;
   const c = getCard(selectedCustomer);
   saveCard(selectedCustomer, { issued: new Date().toISOString(), stamps: [], redeemed: c.redeemed || 0 });
-  baristaMsg("success", "Шинэ карт нээгдлээ.");
+  baristaMsg("success", t("Шинэ карт нээгдлээ.", "A new card was opened."));
   renderCustomerList();
   renderSelected();
 }
 
 // ===== Хуудас ачаалахад =====
+applyLang();
 updateAuthUI();
 renderProfile();
 renderBarista();
@@ -401,43 +465,46 @@ if ((pageName === "login.html" || pageName === "register.html") && getSession())
   window.location.href = "profile.html";
 }
 
-// Захиалгын хуудас: нэвтэрсэн бол нэрийг нөхөх
-const bkNameEl = document.getElementById("bkName");
-if (bkNameEl) {
+// Захиалгын хуудас
+if (document.getElementById("orderMsg")) {
   const s = getSession();
-  const note = document.getElementById("bookAuthNote");
+  const note = document.getElementById("orderAuthNote");
   if (s) {
-    bkNameEl.value = s.name;
-    if (note) note.innerHTML = '<i class="bi bi-check-circle"></i> Та нэвтэрсэн байна. Захиалга таны профайлд хадгалагдана.';
+    document.getElementById("ordName").value = s.name;
+    if (note) note.innerHTML = '<i class="bi bi-check-circle"></i> ' + t("Та нэвтэрсэн байна. Захиалга таны профайлд хадгалагдана.", "You are logged in. Your order will be saved in your profile.");
   } else if (note) {
-    note.innerHTML = '<i class="bi bi-info-circle"></i> <a href="login.html">Нэвтэрвэл</a> захиалга профайл дээр хадгалагдана.';
+    note.innerHTML = '<i class="bi bi-info-circle"></i> <a href="login.html">' + t("Нэвтэрвэл", "Log in") + "</a> " + t("захиалга профайл дээр хадгалагдана.", "to save your order in your profile.");
+  }
+  showOrderType(location.hash.replace("#", ""));
+  window.addEventListener("hashchange", function () { showOrderType(location.hash.replace("#", "")); });
+}
+
+// Өнөөдрийн огноо
+const todayEl = document.getElementById("today");
+if (todayEl) {
+  const d = new Date();
+  if (getLang() === "en") {
+    todayEl.textContent = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  } else {
+    const days = ["Ням", "Даваа", "Мягмар", "Лхагва", "Пүрэв", "Баасан", "Бямба"];
+    todayEl.textContent = d.getFullYear() + " оны " + (d.getMonth() + 1) + "-р сарын " + d.getDate() + ", " + days[d.getDay()] + " гараг";
   }
 }
 
-// ===== Өнөөдрийн огноо =====
-const todayEl = document.getElementById("today");
-if (todayEl) {
-  const days = ["Ням", "Даваа", "Мягмар", "Лхагва", "Пүрэв", "Баасан", "Бямба"];
-  const d = new Date();
-  todayEl.textContent =
-    d.getFullYear() + " оны " + (d.getMonth() + 1) + "-р сарын " +
-    d.getDate() + ", " + days[d.getDay()] + " гараг";
-}
-
-// ===== Баннер дээрх солигддог уриа =====
+// Баннер дээрх солигддог уриа
 const sloganEl = document.getElementById("slogan");
 if (sloganEl) {
   const slogans = [
-    "Өөрсдөө хуурсан кофе, тайван орчин.",
-    "Өглөө бүр шинэ амтаар эхэл.",
-    "Таны арга хэмжээнд кофег бид авчирна."
+    [t("Өөрсдөө хуурсан кофе, тайван орчин.", "Our own roasted coffee in a calm place.")],
+    [t("Өглөө бүр шинэ амтаар эхэл.", "Start every morning with a fresh taste.")],
+    [t("Таны арга хэмжээнд кофег бид авчирна.", "We bring the coffee to your event.")]
   ];
   let i = 0;
   setInterval(function () {
     sloganEl.classList.add("fade-out");
     setTimeout(function () {
       i = (i + 1) % slogans.length;
-      sloganEl.textContent = slogans[i];
+      sloganEl.textContent = slogans[i][0];
       sloganEl.classList.remove("fade-out");
     }, 600);
   }, 3500);
