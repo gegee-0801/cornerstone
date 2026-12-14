@@ -509,3 +509,80 @@ if (sloganEl) {
     }, 600);
   }, 3500);
 }
+
+/* ===== Шинэ жилийн чимэглэл (11-р сараас 2-р сар хүртэл) ===== */
+(function () {
+  const m = new Date().getMonth(); // 0=1-р сар
+  const festive = (m >= 10 || m <= 1);
+
+  // Scroll-д харагдах үед гарч ирэх (бүх улиралд)
+  const targets = document.querySelectorAll(".product-card, .section-title, .about-photo, .gallery-photo");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    targets.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+  }
+
+  if (!festive) return;
+
+  // Улаан дүүрэн мэндчилгээний тууз
+  const bar = document.querySelector(".navbar-cornerstone");
+  if (bar) {
+    const rb = document.createElement("div");
+    rb.className = "xmas-ribbon";
+    rb.innerHTML = '<span>🎄 Зул сарын мэнд хүргэе · Happy New Year 2027 · Хуурсан BLEND кофены үрийг баярын бэлэгтээ! 🎁 · Merry Christmas ☕</span>';
+    bar.parentNode.insertBefore(rb, bar);
+    // Гэрлэн цэцэг
+    const ul = document.createElement("ul");
+    ul.className = "lights";
+    const n = window.innerWidth < 768 ? 18 : 40;
+    for (let k = 0; k < n; k++) ul.appendChild(document.createElement("li"));
+    bar.parentNode.insertBefore(ul, bar.nextSibling);
+  }
+
+  // Hero дахь дүүжин чимэглэл
+  const hero = document.querySelector(".hero");
+  if (hero) {
+    ["🎄", "⭐", "🔔", "🎁"].forEach(function (ch, idx) {
+      const d = document.createElement("div");
+      d.className = "ornament o" + (idx + 1);
+      d.innerHTML = "<span>" + ch + "</span>";
+      hero.appendChild(d);
+    });
+  }
+
+  // Цас орох
+  let snowOn = true;
+  try { snowOn = localStorage.getItem("cs_snow") !== "off"; } catch (e) {}
+  const layer = document.createElement("div");
+  layer.className = "snow-layer";
+  const count = window.innerWidth < 768 ? 14 : 30;
+  const marks = ["❄", "❅", "❆", "•"];
+  for (let k = 0; k < count; k++) {
+    const f = document.createElement("span");
+    f.className = "snowflake";
+    f.textContent = marks[k % marks.length];
+    f.style.left = (Math.random() * 100) + "%";
+    f.style.fontSize = (10 + Math.random() * 14) + "px";
+    f.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
+    f.style.animationDuration = (8 + Math.random() * 10) + "s, " + (2.5 + Math.random() * 3) + "s";
+    f.style.animationDelay = (-Math.random() * 14) + "s, 0s";
+    layer.appendChild(f);
+  }
+  layer.style.display = snowOn ? "block" : "none";
+  document.body.appendChild(layer);
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "snow-toggle" + (snowOn ? "" : " off");
+  btn.setAttribute("aria-label", "Snow");
+  btn.textContent = "❄";
+  btn.onclick = function () {
+    snowOn = !snowOn;
+    layer.style.display = snowOn ? "block" : "none";
+    btn.classList.toggle("off", !snowOn);
+    try { localStorage.setItem("cs_snow", snowOn ? "on" : "off"); } catch (e) {}
+  };
+  document.body.appendChild(btn);
+})();

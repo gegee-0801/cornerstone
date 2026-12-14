@@ -265,3 +265,96 @@ main .btn-gold:hover, .modal .btn-gold:hover { background: var(--green); color: 
 .menu-list li{gap:.6rem}
 .menu-list li > span:first-child{flex:1}
 .menu-list li > span:last-child{white-space:nowrap;text-align:right}
+
+/* ===== Шинэ жилийн чимэглэл ба анимейшн (keyframes) ===== */
+.snow-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1040; }
+.snowflake {
+  position: absolute; top: -2rem; color: #fff; text-shadow: 0 0 4px rgba(31,75,60,.55);
+  animation: snow-fall linear infinite, snow-sway ease-in-out infinite alternate;
+  will-change: transform; user-select: none;
+}
+@keyframes snow-fall { to { top: 105vh; } }
+@keyframes snow-sway { from { margin-left: -18px; } to { margin-left: 18px; } }
+
+.snow-toggle {
+  position: fixed; right: 14px; bottom: 14px; z-index: 1050;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--gold); background: var(--green); color: var(--gold);
+  font-size: 1.2rem; line-height: 1; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.snow-toggle.off { opacity: .55; }
+
+/* Гэрлэн цэцэг */
+.lights { display: flex; justify-content: space-around; height: 26px; margin: 0; padding: 0; list-style: none;
+  background: linear-gradient(var(--green), var(--green)) top/100% 3px no-repeat; overflow: hidden; }
+.lights li { position: relative; width: 12px; height: 18px; margin-top: 3px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: bulb-twinkle 1.6s ease-in-out infinite; }
+.lights li::before { content: ""; position: absolute; top: -5px; left: 3px; width: 6px; height: 6px; background: #555; border-radius: 1px; }
+.lights li:nth-child(4n+1) { background: #e63946; color: #e63946; animation-delay: 0s; }
+.lights li:nth-child(4n+2) { background: var(--gold); color: var(--gold); animation-delay: .4s; }
+.lights li:nth-child(4n+3) { background: #2a9d8f; color: #2a9d8f; animation-delay: .8s; }
+.lights li:nth-child(4n)   { background: #fff;    color: #fff;    animation-delay: 1.2s; }
+@keyframes bulb-twinkle {
+  0%, 100% { opacity: .35; box-shadow: 0 0 0 0 transparent; }
+  50% { opacity: 1; box-shadow: 0 0 10px 3px currentColor; }
+}
+
+/* Дүүжин чимэглэл (hero) */
+.hero { position: relative; overflow: hidden; }
+.ornament { position: absolute; top: 0; transform-origin: top center; animation: ornament-swing 3.2s ease-in-out infinite alternate; pointer-events: none; }
+.ornament::before { content: ""; display: block; width: 1px; height: 38px; background: var(--gold); margin: 0 auto; }
+.ornament span { display: block; font-size: 2rem; text-align: center; }
+.ornament.o1 { left: 7%; }
+.ornament.o2 { left: 18%; animation-delay: -1s; }
+.ornament.o2::before { height: 70px; }
+.ornament.o3 { right: 18%; animation-delay: -2s; }
+.ornament.o3::before { height: 55px; }
+.ornament.o4 { right: 7%; animation-delay: -.5s; }
+@keyframes ornament-swing { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+
+/* Hero текст орж ирэх */
+.hero-content > * { animation: rise-in .9s ease both; }
+.hero-content > *:nth-child(2) { animation-delay: .15s; }
+.hero-content > *:nth-child(3) { animation-delay: .3s; }
+.hero-content > *:nth-child(4) { animation-delay: .45s; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* Scroll-д харагдах үед гарч ирэх */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* Картын hover */
+.product-card { transition: transform .3s ease, box-shadow .3s ease; }
+.product-card:hover { transform: translateY(-6px); box-shadow: 0 10px 24px rgba(31,75,60,.25); }
+.product-img, .gallery-photo { transition: transform .5s ease; }
+.gallery-photo:hover { transform: scale(1.05) rotate(-1deg); }
+
+/* Товчны лугшилт ба гялбаа */
+.btn-gold { position: relative; overflow: hidden; transition: transform .2s ease; }
+.btn-gold:hover { transform: translateY(-2px); }
+.btn-gold::after { content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg);
+  animation: shine 4s ease-in-out infinite; }
+@keyframes shine { 0%, 60% { left: -75%; } 100% { left: 130%; } }
+
+/* Хэсгийн гарчгийн доорх зураас */
+.section-title { position: relative; }
+.section-title::after { content: "❄ ❄ ❄"; display: block; font-size: .8rem; color: var(--gold); letter-spacing: 10px; margin-top: .3rem;
+  animation: glow-pulse 2.4s ease-in-out infinite; }
+@keyframes glow-pulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+
+/* Үнэ нэмэгдэж ирэх, Christmas ribbon */
+.xmas-ribbon { background: linear-gradient(90deg, #8b1e2d, #b3243a, #8b1e2d); color: #fff; text-align: center; padding: .25rem 0; font-size: .95rem; letter-spacing: 1px; overflow: hidden; white-space: nowrap; }
+.xmas-ribbon span { display: inline-block; padding-left: 100%; animation: marquee 22s linear infinite; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+
+@media (max-width: 767px) {
+  .ornament.o2, .ornament.o3 { display: none; }
+  .lights li { width: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow-layer, .ornament, .btn-gold::after { display: none; }
+  .lights li, .section-title::after, .xmas-ribbon span, .hero-content > * { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
