@@ -158,7 +158,7 @@ main .btn-gold:hover, .modal .btn-gold:hover { background: var(--green); color: 
   border-bottom: 1px dashed var(--gold);
   font-size: 1.15rem;
 }
-.menu-list li span:last-child { color: var(--green); font-weight: 700; }
+.menu-list li > span:last-child { color: var(--green); font-weight: 700; }
 
 /* Слайдер */
 .slide-row { padding: 0 4rem; }
@@ -260,3 +260,8 @@ main .btn-gold:hover, .modal .btn-gold:hover { background: var(--green); color: 
   .gallery-photo { height: 170px; }
   .menu-list li { font-size: 1.05rem; }
 }
+
+.board-title{color:var(--green);border-bottom:2px solid var(--gold);padding-bottom:.3rem;margin-bottom:.6rem;font-weight:700}
+.menu-list li{gap:.6rem}
+.menu-list li > span:first-child{flex:1}
+.menu-list li > span:last-child{white-space:nowrap;text-align:right}
