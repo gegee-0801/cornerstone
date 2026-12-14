@@ -516,7 +516,7 @@ if (sloganEl) {
   const festive = (m >= 10 || m <= 1);
 
   // Scroll-д харагдах үед гарч ирэх (бүх улиралд)
-  const targets = document.querySelectorAll(".product-card, .section-title, .about-photo, .gallery-photo");
+  const targets = document.querySelectorAll(".product-card, .section-title, .about-photo, .gallery-photo, .dish");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
@@ -586,3 +586,8 @@ if (sloganEl) {
   };
   document.body.appendChild(btn);
 })();
+
+/* Утсан дээр бүтээгдэхүүнийг дарахад найрлага гарна/алга болно */
+document.querySelectorAll(".dish").forEach(function (d) {
+  d.addEventListener("click", function () { d.classList.toggle("open"); });
+});

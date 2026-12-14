@@ -34,7 +34,9 @@
             <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown"><span class="mn">Цэс</span><span class="en">Menu</span></a>
             <ul class="dropdown-menu">
               <li><a class="dropdown-item" href="menu.html#beans"><span class="mn">Кофены үр</span><span class="en">Coffee beans</span></a></li>
-              <li><a class="dropdown-item" href="menu.html#drinks"><span class="mn">Ундаа</span><span class="en">Drinks</span></a></li>
+              <li><a class="dropdown-item" href="menu.html#coffee"><span class="mn">Кофе</span><span class="en">Coffee</span></a></li>
+              <li><a class="dropdown-item" href="menu.html#hot"><span class="mn">Халуун уух зүйл</span><span class="en">Hot drinks</span></a></li>
+              <li><a class="dropdown-item" href="menu.html#cold"><span class="mn">Хүйтэн уух зүйл</span><span class="en">Cold drinks</span></a></li>
               <li><a class="dropdown-item" href="menu.html#sweets"><span class="mn">Амттан</span><span class="en">Sweets</span></a></li>
               <li><a class="dropdown-item" href="menu.html#food"><span class="mn">Хоол</span><span class="en">Food</span></a></li>
               <li><hr class="dropdown-divider"></li>
@@ -52,7 +54,6 @@
               <li><a class="dropdown-item" href="order.html#other"><span class="mn">Бусад</span><span class="en">Other</span></a></li>
             </ul>
           </li>
-          <li class="nav-item"><a class="nav-link" href="gallery.html"><span class="mn">Зураг</span><span class="en">Gallery</span></a></li>
           <li class="nav-item"><a class="nav-link" href="playlist.html"><span class="mn">Playlist</span><span class="en">Playlist</span></a></li>
           <li class="nav-item"><a class="nav-link" href="contact.html"><span class="mn">Холбоо барих</span><span class="en">Contact</span></a></li>
           <li class="nav-item" id="authItem"><a class="nav-link" href="login.html"><i class="bi bi-person"></i> <span class="mn">Нэвтрэх</span><span class="en">Log in</span></a></li>
@@ -64,14 +65,17 @@
 
   <section class="page-header">
     <h1><span class="mn">Цэс</span><span class="en">Menu</span></h1>
-    <p><span class="mn">Кофены үр, ундаа, амттан, хоол</span><span class="en">Coffee beans, drinks, sweets and food</span></p>
+    <p><span class="mn">Кофены үр, кофе, халуун ба хүйтэн уух зүйл, амттан, хоол</span><span class="en">Coffee beans, coffee, hot and cold drinks, sweets and food</span></p>
   </section>
 
   <main class="container py-5">
     <div class="menu-pills text-center mb-5">
       <a href="#beans" class="btn btn-outline-success btn-sm"><span class="mn">Кофены үр</span><span class="en">Coffee beans</span></a>
-      <a href="#drinks" class="btn btn-outline-success btn-sm"><span class="mn">Ундаа</span><span class="en">Drinks</span></a>
+      <a href="#coffee" class="btn btn-outline-success btn-sm"><span class="mn">Кофе</span><span class="en">Coffee</span></a>
+      <a href="#hot" class="btn btn-outline-success btn-sm"><span class="mn">Халуун уух зүйл</span><span class="en">Hot drinks</span></a>
+      <a href="#cold" class="btn btn-outline-success btn-sm"><span class="mn">Хүйтэн уух зүйл</span><span class="en">Cold drinks</span></a>
       <a href="#sweets" class="btn btn-outline-success btn-sm"><span class="mn">Амттан</span><span class="en">Sweets</span></a>
+      <a href="#food" class="btn btn-outline-success btn-sm"><span class="mn">Хоол</span><span class="en">Food</span></a>
       <a href="#christmas" class="btn btn-outline-success btn-sm"><span class="mn">Шинэ жил</span><span class="en">Christmas</span></a>
     </div>
 
@@ -127,124 +131,273 @@
       </div>
     </div>
 
-    <h2 class="section-title" id="drinks"><span class="mn">Ундаа</span><span class="en">Drinks</span></h2>
-    <div class="row g-4 mb-4">
-      <div class="col-md-4"><div class="card product-card h-100 text-center"><img src="images/latte.jpg" class="card-img-top product-img" alt="Cafe Latte" loading="lazy"><div class="card-body"><h5 class="card-title">Cafe Latte</h5><p class="price">9,500₮</p></div></div></div>
-      <div class="col-md-4"><div class="card product-card h-100 text-center"><img src="images/hotchoco.jpg" class="card-img-top product-img" alt="Hot chocolate" loading="lazy"><div class="card-body"><h5 class="card-title">Hot chocolate</h5><p class="price">8,000₮</p></div></div></div>
-      <div class="col-md-4"><div class="card product-card h-100 text-center"><img src="images/oreo.jpg" class="card-img-top product-img" alt="Frappuccino" loading="lazy"><div class="card-body"><h5 class="card-title">Frappuccino</h5><p class="price">11,500₮</p></div></div></div>
+        <h2 class="section-title" id="coffee"><span class="mn">Кофе</span><span class="en">Coffee</span></h2>
+    <p class="text-center text-muted"><span class="mn">Хулганаа бүтээгдэхүүн дээр аваачвал (утсан дээр дарвал) найрлага гарна.</span><span class="en">Hover over a product (tap on a phone) to see what is in it.</span></p>
+    <div class="row g-3 g-md-4 mb-5">
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-hot"></i></div>
+          <div class="dish-info"><h5><span class="mn">Espresso</span><span class="en">Espresso</span></h5><p class="price">6,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Эспрессо (кофены үр, ус).</span><span class="en">Espresso (coffee beans, water).</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-hot"></i></div>
+          <div class="dish-info"><h5><span class="mn">Americano</span><span class="en">Americano</span></h5><p class="price">7,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Эспрессо, халуун ус.</span><span class="en">Espresso, hot water.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-hot"></i></div>
+          <div class="dish-info"><h5><span class="mn">Long Black</span><span class="en">Long Black</span></h5><p class="price">7,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Эспрессо, халуун ус.</span><span class="en">Espresso, hot water.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-hot"></i></div>
+          <div class="dish-info"><h5><span class="mn">Cappuccino</span><span class="en">Cappuccino</span></h5><p class="price">8,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Эспрессо, халуун сүү, сүүний хөөс.</span><span class="en">Espresso, steamed milk, milk foam.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><img src="images/latte.jpg" alt="Cafe Latte" loading="lazy"></div>
+          <div class="dish-info"><h5><span class="mn">Cafe Latte</span><span class="en">Cafe Latte</span></h5><p class="price">9,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Эспрессо, халуун сүү. Амт нэмж болно: Caramel, Vanilla, Hazelnut, Banana.</span><span class="en">Espresso and steamed milk. Optional flavors: Caramel, Vanilla, Hazelnut, Banana.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-hot"></i></div>
+          <div class="dish-info"><h5><span class="mn">Oreo Latte</span><span class="en">Oreo Latte</span></h5><p class="price">10,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Эспрессо, сүү, Oreo жигнэмэг.</span><span class="en">Espresso, milk, Oreo cookie.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-hot"></i></div>
+          <div class="dish-info"><h5><span class="mn">Mocha</span><span class="en">Mocha</span></h5><p class="price">9,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Эспрессо, халуун сүү, шоколад. Амт нэмж болно: Mint, Cinnamon.</span><span class="en">Espresso, steamed milk, chocolate. Optional flavors: Mint, Cinnamon.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-hot"></i></div>
+          <div class="dish-info"><h5><span class="mn">Caramel Macchiato</span><span class="en">Caramel Macchiato</span></h5><p class="price">10,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Эспрессо, сүү, vanilla сироп, caramel сироп.</span><span class="en">Espresso, milk, vanilla syrup, caramel syrup.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-droplet-half"></i></div>
+          <div class="dish-info"><h5><span class="mn">Hand Drip</span><span class="en">Hand Drip</span></h5><p class="price">9,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Гараар дусаан гаргасан шүүгдсэн кофе (кофены үр, халуун ус).</span><span class="en">Hand-poured filter coffee (coffee beans, hot water).</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-snow"></i></div>
+          <div class="dish-info"><h5><span class="mn">Shakerato</span><span class="en">Shakerato</span></h5><p class="price">9,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Эспрессог мөсөнд сэгсэрч хөргөсөн кофе.</span><span class="en">Espresso shaken with ice.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-straw"></i></div>
+          <div class="dish-info"><h5><span class="mn">Espressoda</span><span class="en">Espressoda</span></h5><p class="price">8,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Эспрессо, газтай ус, мөс.</span><span class="en">Espresso, sparkling water, ice.</span></p></div>
+        </div>
+      </div>
     </div>
-    <div class="row g-4 mb-4">
-      <div class="col-md-6 col-lg-3">
-        <h5 class="board-title"><span class="mn">Кофе</span><span class="en">Coffee</span></h5>
-        <ul class="menu-list">
-          <li><span><span class="mn">Эспрессо</span><span class="en">Espresso</span></span><span>6,500₮</span></li>
-          <li><span><span class="mn">Американо</span><span class="en">Americano</span></span><span>7,500₮</span></li>
-          <li><span><span class="mn">Long Black</span><span class="en">Long Black</span></span><span>7,500₮</span></li>
-          <li><span><span class="mn">Капучино</span><span class="en">Cappuccino</span></span><span>8,500₮</span></li>
-          <li><span><span class="mn">Cafe Latte</span><span class="en">Cafe Latte</span></span><span>9,500₮</span></li>
-          <li><span><span class="mn">Oreo Latte</span><span class="en">Oreo Latte</span></span><span>10,500₮</span></li>
-          <li><span><span class="mn">Мокка</span><span class="en">Mocha</span></span><span>9,500₮</span></li>
-          <li><span><span class="mn">Caramel Macchiato</span><span class="en">Caramel Macchiato</span></span><span>10,500₮</span></li>
-          <li><span><span class="mn">Hand Drip</span><span class="en">Hand Drip</span></span><span>9,500₮</span></li>
-          <li><span><span class="mn">Shakerato</span><span class="en">Shakerato</span></span><span>9,500₮</span></li>
-          <li><span><span class="mn">Espressoda</span><span class="en">Espressoda</span></span><span>8,500₮</span></li>
-        </ul>
+
+    <h2 class="section-title" id="hot"><span class="mn">Халуун уух зүйл</span><span class="en">Hot drinks</span></h2>
+    <div class="row g-3 g-md-4 mb-5">
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-hot"></i></div>
+          <div class="dish-info"><h5><span class="mn">Green tea latte</span><span class="en">Green tea latte</span></h5><p class="price">8,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Ногоон цай (эсвэл хар цай), халуун сүү.</span><span class="en">Green tea (or black tea) with steamed milk.</span></p></div>
+        </div>
       </div>
-      <div class="col-md-6 col-lg-3">
-        <h5 class="board-title"><span class="mn">Халуун ундаа</span><span class="en">Hot drinks</span></h5>
-        <ul class="menu-list">
-          <li><span><span class="mn">Green tea latte</span><span class="en">Green tea latte</span></span><span>8,500₮</span></li>
-          <li><span><span class="mn">Steamed milk</span><span class="en">Steamed milk</span></span><span>6,000₮</span></li>
-          <li><span><span class="mn">Honey milk</span><span class="en">Honey milk</span></span><span>7,000₮</span></li>
-          <li><span><span class="mn">Vanilla milk</span><span class="en">Vanilla milk</span></span><span>8,000₮</span></li>
-          <li><span><span class="mn">Banana milk</span><span class="en">Banana milk</span></span><span>8,000₮</span></li>
-          <li><span><span class="mn">Caramel milk</span><span class="en">Caramel milk</span></span><span>8,000₮</span></li>
-          <li><span><span class="mn">Hot chocolate</span><span class="en">Hot chocolate</span></span><span>8,000₮</span></li>
-          <li><span><span class="mn">Pot tea</span><span class="en">Pot tea</span></span><span>6,000₮</span></li>
-          <li><span><span class="mn">Grapefruit / Apple / Lemon / Peach / Anis tea</span><span class="en">Grapefruit / Apple / Lemon / Peach / Anis tea</span></span><span>8,500₮</span></li>
-          <li><span><span class="mn">Бурам</span><span class="en">Buram</span></span><span>5,000₮</span></li>
-        </ul>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-hot"></i></div>
+          <div class="dish-info"><h5><span class="mn">Steamed milk</span><span class="en">Steamed milk</span></h5><p class="price">6,000₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Халуун хөөсөрсөн сүү.</span><span class="en">Steamed, frothed milk.</span></p></div>
+        </div>
       </div>
-      <div class="col-md-6 col-lg-3">
-        <h5 class="board-title"><span class="mn">Хүйтэн ундаа</span><span class="en">Cold drinks</span></h5>
-        <ul class="menu-list">
-          <li><span><span class="mn">Shake</span><span class="en">Shake</span></span><span>10,500₮</span></li>
-          <li><span><span class="mn">Smoothie</span><span class="en">Smoothie</span></span><span>9,500₮</span></li>
-          <li><span><span class="mn">Frappuccino</span><span class="en">Frappuccino</span></span><span>11,500₮</span></li>
-          <li><span><span class="mn">Ade</span><span class="en">Ade</span></span><span>9,500₮ / 10,500₮</span></li>
-        </ul>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-hot"></i></div>
+          <div class="dish-info"><h5><span class="mn">Honey milk</span><span class="en">Honey milk</span></h5><p class="price">7,000₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Халуун сүү, зөгийн бал.</span><span class="en">Hot milk, honey.</span></p></div>
+        </div>
       </div>
-      <div class="col-md-6 col-lg-3">
-        <h5 class="board-title"><span class="mn">Хоол (Eatery)</span><span class="en">Eatery</span></h5>
-        <ul class="menu-list">
-          <li><span><span class="mn">Toasted sandwich</span><span class="en">Toasted sandwich</span></span><span>8,500₮</span></li>
-          <li><span><span class="mn">Beef burger</span><span class="en">Beef burger</span></span><span>10,500₮</span></li>
-          <li><span><span class="mn">Шөл</span><span class="en">Soup</span></span><span>7,000₮</span></li>
-          <li><span><span class="mn">Пицца 16"</span><span class="en">Pizza 16"</span></span><span>36,000₮</span></li>
-          <li><span><span class="mn">Mini пицца 11"</span><span class="en">Mini pizza 11"</span></span><span>26,000₮</span></li>
-        </ul>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-hot"></i></div>
+          <div class="dish-info"><h5><span class="mn">Vanilla milk</span><span class="en">Vanilla milk</span></h5><p class="price">8,000₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Халуун сүү, vanilla сироп.</span><span class="en">Hot milk, vanilla syrup.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-hot"></i></div>
+          <div class="dish-info"><h5><span class="mn">Banana milk</span><span class="en">Banana milk</span></h5><p class="price">8,000₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Халуун сүү, banana сироп.</span><span class="en">Hot milk, banana syrup.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-hot"></i></div>
+          <div class="dish-info"><h5><span class="mn">Caramel milk</span><span class="en">Caramel milk</span></h5><p class="price">8,000₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Халуун сүү, caramel сироп.</span><span class="en">Hot milk, caramel syrup.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><img src="images/hotchoco.jpg" alt="Hot chocolate" loading="lazy"></div>
+          <div class="dish-info"><h5><span class="mn">Hot chocolate</span><span class="en">Hot chocolate</span></h5><p class="price">8,000₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Шоколад, халуун сүү. Амт нэмж болно: Cinnamon, Mint.</span><span class="en">Chocolate and hot milk. Optional flavors: Cinnamon, Mint.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup"></i></div>
+          <div class="dish-info"><h5><span class="mn">Pot tea</span><span class="en">Pot tea</span></h5><p class="price">6,000₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Данх цай. Сонголт: Mint, Red, Green, Jasmine, Lavender, Rose, Удвал.</span><span class="en">Tea by the pot. Choose: Mint, Red, Green, Jasmine, Lavender, Rose, Udval.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup"></i></div>
+          <div class="dish-info"><h5><span class="mn">Жимсний цай</span><span class="en">Fruit tea</span></h5><p class="price">8,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Сонголт: Grapefruit, Apple, Lemon, Peach, Anis tea.</span><span class="en">Choose: Grapefruit, Apple, Lemon, Peach, Anis tea.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-hot"></i></div>
+          <div class="dish-info"><h5><span class="mn">Буурам</span><span class="en">Buram</span></h5><p class="price">5,000₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Дэлгэрэнгүй найрлагыг шопоос лавлана уу.</span><span class="en">Please ask the shop for details.</span></p></div>
+        </div>
       </div>
     </div>
-    <p class="text-muted small"><span class="mn">Цэсний самбарт буй үнэ. Үнэ өөрчлөгдөж болно.</span><span class="en">Prices as shown on the shop menu board. Prices may change.</span></p>
+
+    <h2 class="section-title" id="cold"><span class="mn">Хүйтэн уух зүйл</span><span class="en">Cold drinks</span></h2>
+    <div class="row g-3 g-md-4 mb-5">
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-straw"></i></div>
+          <div class="dish-info"><h5><span class="mn">Shake</span><span class="en">Shake</span></h5><p class="price">10,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Амтыг сонгоно: Anis, Strawberry, Banana, Blueberry, Gooseberry, Super Green.</span><span class="en">Choose a flavor: Anis, Strawberry, Banana, Blueberry, Gooseberry, Super Green.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-straw"></i></div>
+          <div class="dish-info"><h5><span class="mn">Smoothie</span><span class="en">Smoothie</span></h5><p class="price">9,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Амтыг сонгоно: Ners, Strawberry, Kiwi, Mango, Yogurt, Lime.</span><span class="en">Choose a flavor: Ners, Strawberry, Kiwi, Mango, Yogurt, Lime.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><img src="images/oreo.jpg" alt="Frappuccino" loading="lazy"></div>
+          <div class="dish-info"><h5><span class="mn">Frappuccino</span><span class="en">Frappuccino</span></h5><p class="price">11,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Амтыг сонгоно: Oreo, Greentea, Caramel, Mocha, Vanilla. Цөцгийн хөөстэй.</span><span class="en">Choose a flavor: Oreo, Greentea, Caramel, Mocha, Vanilla. Topped with whipped cream.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-cup-straw"></i></div>
+          <div class="dish-info"><h5><span class="mn">Ade</span><span class="en">Ade</span></h5><p class="price">9,500₮ / 10,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Амтыг сонгоно: Blue lemon, Anis, Ginger, Mint, Lemon. 9,500₮ - Ade, 10,500₮ - ADE with can.</span><span class="en">Choose a flavor: Blue lemon, Anis, Ginger, Mint, Lemon. 9,500₮ - Ade, 10,500₮ - ADE with can.</span></p></div>
+        </div>
+      </div>
+    </div>
 
     <h2 class="section-title" id="sweets"><span class="mn">Амттан</span><span class="en">Sweets</span></h2>
-    <div class="row g-4 mb-5">
-      <div class="col-md-4 col-6">
-        <div class="card product-card h-100 text-center">
-          <img src="images/cheese-strawberry.jpg" class="card-img-top product-img" alt="Strawberry mini cheesecake" loading="lazy">
-          <div class="card-body">
-            <h5 class="card-title"><span class="mn">Гүзээлзгэнэтэй mini cheesecake</span><span class="en">Strawberry mini cheesecake</span></h5>
-            <p class="card-text"><span class="mn">Гүзээлзгэнэтэй жижиг бяслагтай бялуу.</span><span class="en">A small cheesecake topped with strawberry.</span></p>
-            <p class="price">5,000₮</p>
-            
-          </div>
+    <div class="row g-3 g-md-4 mb-5">
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><img src="images/cheese-strawberry.jpg" alt="Strawberry mini cheesecake" loading="lazy"></div>
+          <div class="dish-info"><h5><span class="mn">Гүзээлзгэнэтэй mini cheesecake</span><span class="en">Strawberry mini cheesecake</span></h5><p class="price">5,000₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Бяслагтай бялуу, гүзээлзгэнэ.</span><span class="en">Cheesecake topped with strawberry.</span></p></div>
         </div>
       </div>
-      <div class="col-md-4 col-6">
-        <div class="card product-card h-100 text-center">
-          <img src="images/cheese-mango.jpg" class="card-img-top product-img" alt="Mango mini cheesecake" loading="lazy">
-          <div class="card-body">
-            <h5 class="card-title"><span class="mn">Манготой mini cheesecake</span><span class="en">Mango mini cheesecake</span></h5>
-            <p class="card-text"><span class="mn">Манготой жижиг бяслагтай бялуу.</span><span class="en">A small cheesecake topped with mango.</span></p>
-            <p class="price">5,000₮</p>
-            
-          </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><img src="images/cheese-mango.jpg" alt="Mango mini cheesecake" loading="lazy"></div>
+          <div class="dish-info"><h5><span class="mn">Манготой mini cheesecake</span><span class="en">Mango mini cheesecake</span></h5><p class="price">5,000₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Бяслагтай бялуу, манго.</span><span class="en">Cheesecake topped with mango.</span></p></div>
         </div>
       </div>
-      <div class="col-md-4 col-6">
-        <div class="card product-card h-100 text-center">
-          <img src="images/cheese-blueberry.jpg" class="card-img-top product-img" alt="Blueberry mini cheesecake" loading="lazy">
-          <div class="card-body">
-            <h5 class="card-title"><span class="mn">Блүүберритэй mini cheesecake</span><span class="en">Blueberry mini cheesecake</span></h5>
-            <p class="card-text"><span class="mn">Блүүберритэй жижиг бяслагтай бялуу.</span><span class="en">A small cheesecake topped with blueberry.</span></p>
-            <p class="price">5,000₮</p>
-            
-          </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><img src="images/cheese-blueberry.jpg" alt="Blueberry mini cheesecake" loading="lazy"></div>
+          <div class="dish-info"><h5><span class="mn">Блүүберритэй mini cheesecake</span><span class="en">Blueberry mini cheesecake</span></h5><p class="price">5,000₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Бяслагтай бялуу, блүүберри.</span><span class="en">Cheesecake topped with blueberry.</span></p></div>
         </div>
       </div>
-      <div class="col-md-6 col-6">
-        <div class="card product-card h-100 text-center">
-          <img src="images/bombcookie.jpg" class="card-img-top product-img" alt="Bomb Cookie" loading="lazy">
-          <div class="card-body">
-            <h5 class="card-title"><span class="mn">Bomb Cookie</span><span class="en">Bomb Cookie</span></h5>
-            <p class="card-text"><span class="mn">Шоколадтай жигнэмэг, дунд нь choco.</span><span class="en">Chocolate cookie with a chocolate center.</span></p>
-            <p class="price">5,000₮</p>
-            
-          </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><img src="images/bombcookie.jpg" alt="Bomb Cookie" loading="lazy"></div>
+          <div class="dish-info"><h5><span class="mn">Bomb Cookie</span><span class="en">Bomb Cookie</span></h5><p class="price">5,000₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Шоколадтай жигнэмэг, дунд нь choco.</span><span class="en">Chocolate cookie with a chocolate center.</span></p></div>
         </div>
       </div>
-      <div class="col-md-6 col-6">
-        <div class="card product-card h-100 text-center">
-          <img src="images/madcookie.jpg" class="card-img-top product-img" alt="Mad Cookie" loading="lazy">
-          <div class="card-body">
-            <h5 class="card-title"><span class="mn">Mad Cookie</span><span class="en">Mad Cookie</span></h5>
-            <p class="card-text"><span class="mn">Redvelvet жигнэмэг, дунд нь cheese cream.</span><span class="en">Red velvet cookie with a cheese cream center.</span></p>
-            <p class="price">5,000₮</p>
-            
-          </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><img src="images/madcookie.jpg" alt="Mad Cookie" loading="lazy"></div>
+          <div class="dish-info"><h5><span class="mn">Mad Cookie</span><span class="en">Mad Cookie</span></h5><p class="price">5,000₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Redvelvet жигнэмэг, дунд нь cheese cream.</span><span class="en">Red velvet cookie with a cheese cream center.</span></p></div>
         </div>
       </div>
     </div>
+
+    <h2 class="section-title" id="food"><span class="mn">Хоол</span><span class="en">Food</span></h2>
+    <div class="row g-3 g-md-4 mb-5">
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><img src="images/sandwich.jpg" alt="Toasted sandwich" loading="lazy"></div>
+          <div class="dish-info"><h5><span class="mn">Toasted sandwich</span><span class="en">Toasted sandwich</span></h5><p class="price">8,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Тост талх, бяслаг, дүүргэлт. Яг найрлагыг шопоос лавлана уу.</span><span class="en">Toasted bread, cheese and filling. Please ask the shop for the exact filling.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><i class="bi bi-basket"></i></div>
+          <div class="dish-info"><h5><span class="mn">Beef burger</span><span class="en">Beef burger</span></h5><p class="price">10,500₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Бургер талх, үхрийн мах, ногоо, соус.</span><span class="en">Burger bun, beef patty, vegetables, sauce.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><img src="images/soup.jpg" alt="Soup" loading="lazy"></div>
+          <div class="dish-info"><h5><span class="mn">Зутан</span><span class="en">Soup</span></h5><p class="price">7,000₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Сонголт: Tomato, Broccoli, Pumpkin.</span><span class="en">Choose: Tomato, Broccoli, Pumpkin.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><img src="images/pizza.jpg" alt="Pizza 16"" loading="lazy"></div>
+          <div class="dish-info"><h5><span class="mn">Пицца 16"</span><span class="en">Pizza 16"</span></h5><p class="price">36,000₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Сонголт: Salami pizza, Cheese pizza.</span><span class="en">Choose: Salami pizza, Cheese pizza.</span></p></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="dish" tabindex="0">
+          <div class="dish-media"><img src="images/pizza.jpg" alt="Mini pizza 11"" loading="lazy"></div>
+          <div class="dish-info"><h5><span class="mn">Mini пицца 11"</span><span class="en">Mini pizza 11"</span></h5><p class="price">26,000₮</p></div>
+          <div class="dish-ing"><h6><i class="bi bi-list-check"></i> <span class="mn">Найрлага</span><span class="en">Ingredients</span></h6><p><span class="mn">Сонголт: Salami pizza, Cheese pizza.</span><span class="en">Choose: Salami pizza, Cheese pizza.</span></p></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-muted small"><span class="mn">Цэсний самбарт буй үнэ. Үнэ өөрчлөгдөж болно.</span><span class="en">Prices as shown on the shop menu board. Prices may change.</span></p>
 
     <h2 class="section-title" id="christmas"><span class="mn">Шинэ жилийн амттан</span><span class="en">Christmas &amp; New Year treats</span></h2>
     <p class="text-center"><span class="mn">Баярын улиралд зориулсан crepe cake-үүд. Үнийг шопоос лавлана уу.</span><span class="en">Crepe cakes for the holiday season. Please ask the shop for prices.</span></p>

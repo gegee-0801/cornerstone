@@ -358,3 +358,22 @@ main .btn-gold:hover, .modal .btn-gold:hover { background: var(--green); color: 
   .lights li, .section-title::after, .xmas-ribbon span, .hero-content > * { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ===== Цэсний бүтээгдэхүүний карт: hover хийхэд найрлага гарна ===== */
+.dish { position: relative; overflow: hidden; height: 100%; background: #fff; border: 1px solid var(--gold); border-radius: 10px;
+  cursor: pointer; transition: transform .3s ease, box-shadow .3s ease; outline: none; }
+.dish:hover, .dish:focus { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(31,75,60,.25); }
+.dish-media { aspect-ratio: 4 / 3; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--green), #2d6a54); color: var(--gold); font-size: 3.2rem; }
+.dish-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.dish:hover .dish-media img { transform: scale(1.08); }
+.dish-info { padding: .7rem .6rem .8rem; text-align: center; }
+.dish-info h5 { font-size: 1.05rem; margin: 0 0 .25rem; color: #222; }
+.dish-info .price { margin: 0; font-weight: 700; color: var(--green); }
+.dish-ing { position: absolute; inset: 0; padding: 1rem; display: flex; flex-direction: column; justify-content: center;
+  background: rgba(31, 75, 60, .95); color: var(--cream); text-align: center;
+  transform: translateY(101%); transition: transform .35s ease; }
+.dish-ing h6 { color: var(--gold); margin-bottom: .5rem; letter-spacing: 1px; }
+.dish-ing p { margin: 0; font-size: .98rem; line-height: 1.35; }
+.dish:hover .dish-ing, .dish:focus .dish-ing, .dish.open .dish-ing { transform: translateY(0); }
+@media (max-width: 575px) { .dish-media { font-size: 2.4rem; } .dish-info h5 { font-size: .95rem; } .dish-ing { padding: .6rem; } .dish-ing p { font-size: .85rem; } }
