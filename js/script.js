@@ -526,13 +526,8 @@ if (sloganEl) {
 
   if (!festive) return;
 
-  // Улаан дүүрэн мэндчилгээний тууз
   const bar = document.querySelector(".navbar-cornerstone");
   if (bar) {
-    const rb = document.createElement("div");
-    rb.className = "xmas-ribbon";
-    rb.innerHTML = '<span>🎄 Зул сарын мэнд хүргэе · Happy New Year 2027 · Хуурсан BLEND кофены үрийг баярын бэлэгтээ! 🎁 · Merry Christmas ☕</span>';
-    bar.parentNode.insertBefore(rb, bar);
     // Гэрлэн цэцэг
     const ul = document.createElement("ul");
     ul.className = "lights";
